@@ -93,7 +93,9 @@ function setEditorialExpanded(expanded) {
   editorialDetails.classList.toggle('is-expanded', expanded);
   editorialSummary.setAttribute('aria-expanded', String(expanded));
   editorialDetails.style.height = 'auto';
-  const endHeight = expanded ? editorialDetails.getBoundingClientRect().height : 44;
+  const endHeight = expanded
+    ? editorialDetails.getBoundingClientRect().height
+    : editorialSummary.getBoundingClientRect().height;
   const duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 600;
   const options = { duration, easing: 'cubic-bezier(0, 0, .58, 1)', fill: 'both' };
   editorialAnimation = editorialDetails.animate(
@@ -102,7 +104,7 @@ function setEditorialExpanded(expanded) {
   );
   editorialContentAnimation = editorialContent.animate(
     expanded
-      ? [{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'translateY(0)' }]
+      ? [{ opacity: 0, transform: 'translateY(-.08rem)' }, { opacity: 1, transform: 'translateY(0)' }]
       : [{ opacity: 1 }, { opacity: 0 }],
     options
   );
@@ -195,6 +197,7 @@ function showSheet(title, content) {
   select('#sheet-title').textContent = title;
   select('#sheet-body').replaceChildren(...content);
   if (!sheet.open) sheet.showModal();
+  document.body.classList.add('modal-open');
 }
 
 function sheetAction(label, action) {
@@ -213,14 +216,22 @@ function addReview(name, avatar, message, stars = '★★★☆☆') {
   author.addEventListener('click', () => showSheet(name, [make('p', message)]));
   const detail = make('small', '');
   const rating = make('span', '', 'stars');
-  for (const star of stars) {
+  for (const [index, star] of [...stars].entries()) {
     const icon = make('img', '');
-    icon.src = star === '★' ? 'assets/7f7f8.svg' : 'assets/dd694.svg';
-    icon.alt = star === '★' ? '实心星' : '空心星';
+    const partial = name !== '我的评价' && index === 3;
+    icon.src = partial ? 'assets/69470.svg' : star === '★' ? 'assets/7f7f8.svg' : 'assets/dd694.svg';
+    icon.alt = partial ? '半星' : star === '★' ? '实心星' : '空心星';
     rating.append(icon);
   }
   detail.append(rating, name === '我的评价' ? '刚刚 · 本地演示' : '玩过19小时59分钟');
-  text.append(author, detail, make('p', message));
+  const paragraph = make('p', message);
+  if (name !== '我的评价') {
+    const badge = make('img', '', 'review-feature');
+    badge.src = 'assets/review-feature-complete.svg';
+    badge.alt = '实用点评';
+    paragraph.prepend(badge);
+  }
+  text.append(author, detail, paragraph);
   article.append(image, text);
   if (name === '我的评价') select('#review-list').prepend(article);
   else select('#review-list').append(article);
@@ -246,7 +257,7 @@ function openReview() {
       input.reportValidity();
       return;
     }
-    addReview('我的评价', '4a8da.webp', message, '★★★★★');
+    addReview('我的评价', 'game-icon-240.webp', message, '★★★★★');
     sheet.close();
     jump('reviews');
     notify('已添加本地演示评价');
@@ -291,7 +302,7 @@ function openPanel(name, button) {
     const image = make('img', '');
     image.src = posters[mediaIndex];
     image.alt = poster.alt;
-    image.style.width = '100%';
+    image.className = 'sheet-preview';
     content.unshift(image);
   }
   showSheet(name === 'tool' ? button.textContent.trim() : title, content);
@@ -317,6 +328,7 @@ mediaButtons.forEach(button => button.addEventListener('click', () => setMedia(N
 document.querySelectorAll('[data-image]').forEach(button => button.addEventListener('click', () => {
   setImage(Number(button.dataset.image));
   lightbox.showModal();
+  document.body.classList.add('modal-open');
 }));
 select('#previous').addEventListener('click', () => setImage(imageIndex - 1));
 select('#next').addEventListener('click', () => setImage(imageIndex + 1));
@@ -325,6 +337,9 @@ lightbox.addEventListener('keydown', event => {
   if (event.key === 'ArrowRight') setImage(imageIndex + 1);
 });
 [sheet, lightbox].forEach(dialog => {
+  dialog.addEventListener('close', () => {
+    if (!sheet.open && !lightbox.open) document.body.classList.remove('modal-open');
+  });
   dialog.querySelector('.close').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     const rect = dialog.getBoundingClientRect();
