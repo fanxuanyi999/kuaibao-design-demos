@@ -1,0 +1,1241 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#459296"><title>首页下拉进二楼 · 安卓动效交付</title><link rel="stylesheet" href="./styles.css"><script defer src="./app.js"></script></head>
+<body><main class="workspace">
+<section class="preview" aria-label="可操作样机"><div class="preview-heading"><strong>交互预览</strong><span id="dimensions"></span></div>
+<div id="device" aria-label="快爆首页，下拉刷新，继续下拉进入二楼" tabindex="0"><div id="home" class="screen"><div data-layer="Bg_gradual" data-node="471:19145" id="gradient" style="position:absolute;height:2.82rem;left:0;top:1.16rem;width:3.6rem;background-image:linear-gradient(to bottom,#459296,rgba(69,146,150,0))">
+</div>
+<div data-layer="image 505" data-node="471:19403" id="peek" style="position:absolute;height:2.55985rem;left:50%;top:0.39rem;width:3rem;translate:-50% 0">
+ <img alt="" draggable="false" src="assets/fc37c.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%"/>
+</div>
+<div data-layer="下拉引导" data-node="471:19146" id="guide" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;height:0.6rem;align-items:center;justify-content:center;left:50%;top:0.66rem;width:3.6rem;translate:-50% 0">
+ <div data-node="471:19147" style="align-content:stretch;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0">
+  <div data-layer="下拉刷新 1" data-node="471:19148" style="position:relative;flex-shrink:0;width:0.3rem;height:0.3rem">
+   <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+    <picture style="display:contents"><source media="(prefers-reduced-motion: reduce)" srcset="assets/6a774-still.webp"/><img alt="" draggable="false" src="assets/6a774.gif" style="position:absolute;left:-13.68%;max-width:none;width:122.22%;height:122.22%;top:-6.92%"/></picture>
+   </div>
+  </div>
+  <p data-node="471:19149" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:normal;font-style:normal;position:relative;flex-shrink:0;font-size:0.12rem;color:white;white-space:nowrap">
+   游戏爱好者都在快爆
+  </p>
+ </div>
+</div>
+<div data-layer="下拉引导" data-node="471:19406" id="invitation" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;left:50%;padding-block:0.15rem;top:2.38rem;width:3.6rem;translate:-50% 0">
+ <p data-node="471:19407" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:500;line-height:normal;font-style:normal;position:relative;flex-shrink:0;font-size:0.12rem;color:white;white-space:nowrap">
+  二楼可以访问你最近的浏览记录哦
+ </p>
+ <div data-layer="松手进二楼" data-node="471:19408" style="align-content:stretch;display:flex;height:0.3rem;align-items:center;justify-content:center;position:relative;flex-shrink:0">
+  <div data-node="471:19409" style="position:relative;flex-shrink:0;width:0.24rem;height:0.24rem">
+   <img alt="" draggable="false" src="assets/556a9.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+  </div>
+  <p data-node="471:19416" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:normal;font-style:normal;position:relative;flex-shrink:0;font-size:0.12rem;color:white;white-space:nowrap">
+   松手进入二楼
+  </p>
+ </div>
+</div>
+<div data-layer="导航" data-node="471:19150" id="nav" style="position:absolute;background-color:#459296;height:0.92rem;left:0;top:0.25rem;width:3.6rem">
+ <div data-layer="Title Bar（新）" data-node="471:19151" style="position:absolute;background-color:#459296;height:0.52rem;left:0;overflow:clip;top:0;width:3.6rem">
+  <div data-layer="Tab项" data-node="I471:19151;25997:199961" style="overflow-wrap:break-word;position:absolute;bottom:0.11rem;align-content:stretch;display:flex;gap:0.24rem;align-items:flex-end;left:0.16rem;font-style:normal;white-space:nowrap">
+   <p data-node="I471:19151;25997:199962" style="font-family:SourceHan,sans-serif;font-weight:500;line-height:0.3rem;position:relative;flex-shrink:0;font-size:0.2rem;text-align:center;color:white">
+    精选
+   </p>
+   <div data-node="I471:19151;25997:199963" style="display:flex;flex-direction:column;font-family:SourceHan,sans-serif;font-weight:400;justify-content:flex-end;line-height:0;position:relative;flex-shrink:0;font-size:0.16rem;color:rgba(255,255,255,0.9);text-align:left">
+    <p style="line-height:0.27rem">
+     发现
+    </p>
+   </div>
+   <div data-node="I471:19151;25997:199964" style="display:flex;flex-direction:column;font-family:SourceHan,sans-serif;font-weight:400;justify-content:flex-end;line-height:0;position:relative;flex-shrink:0;font-size:0.16rem;color:rgba(255,255,255,0.9);text-align:left">
+    <p style="line-height:0.27rem">
+     独家
+    </p>
+   </div>
+   <div data-node="I471:19151;25997:199965" style="display:flex;flex-direction:column;font-family:SourceHan,sans-serif;font-weight:400;justify-content:flex-end;line-height:0;position:relative;flex-shrink:0;font-size:0.16rem;color:rgba(255,255,255,0.9);text-align:left">
+    <p style="line-height:0.27rem">
+     安利墙
+    </p>
+   </div>
+   <div data-node="I471:19151;25997:199966" style="display:flex;flex-direction:column;font-family:SourceHan,sans-serif;font-weight:400;justify-content:flex-end;line-height:0;position:relative;flex-shrink:0;font-size:0.16rem;color:rgba(255,255,255,0.9);text-align:left">
+    <p style="line-height:0.27rem">
+     热点
+    </p>
+   </div>
+  </div>
+  <div data-layer="hover" data-node="I471:19151;25997:199967" style="position:absolute;height:0.04rem;left:0.28rem;top:0.41rem;width:0.16rem">
+   <img alt="" draggable="false" src="assets/44dff.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+  </div>
+ </div>
+ <div data-node="471:19152" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;left:2.96rem;padding-left:0.02rem;padding-right:0.01rem;border-radius:0.03rem;top:0.16rem;background-image:linear-gradient(-89.99999984884141deg, rgb(252, 146, 21) 1.5873%, rgb(255, 180, 21) 100%)">
+  <p data-node="471:19153" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:700;line-height:0.09rem;font-style:normal;position:relative;flex-shrink:0;font-size:0.07rem;color:white;white-space:nowrap">
+   N
+  </p>
+ </div>
+ <div data-layer="Navigation Bar_带搜索栏" data-node="471:19154" style="position:absolute;background-color:#459296;align-content:stretch;display:flex;gap:0.16rem;height:0.4rem;align-items:center;left:0;padding-inline:0.16rem;padding-block:0.04rem;top:0.52rem;width:3.6rem">
+  <div data-layer="搜索框" data-node="I471:19154;25633:208685" style="background-color:rgba(255,255,255,0.1);align-content:stretch;display:flex;flex:1 0 0;gap:0.08rem;align-items:center;min-width:0.01rem;padding-left:0.12rem;padding-right:0.13rem;padding-block:0.06rem;position:relative;border-radius:0.3rem">
+   <div data-layer="ic_search" data-node="I471:19154;14293:1363" style="position:relative;flex-shrink:0;width:0.16rem;height:0.16rem">
+    <img alt="" draggable="false" src="assets/8594f.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+   </div>
+   <p data-node="I471:19154;14293:1362" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.2rem;font-style:normal;position:relative;flex-shrink:0;font-size:0.14rem;color:rgba(255,255,255,0.6);white-space:nowrap">
+    王者荣耀新皮肤
+   </p>
+  </div>
+  <div data-node="I471:19154;25633:207792" style="align-content:stretch;display:flex;gap:0.16rem;align-items:center;justify-content:flex-end;position:relative;flex-shrink:0">
+   <div data-node="1:124" style="position:relative;flex-shrink:0;width:0.24rem;height:0.24rem">
+    <img alt="" draggable="false" src="assets/c519f.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+   </div>
+   <div data-layer="home_icon_news" data-node="I471:19154;14293:1364" style="position:relative;flex-shrink:0;width:0.24rem;height:0.24rem">
+    <img alt="" draggable="false" src="assets/1c9dc.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+   </div>
+   <div data-layer="home_icon_download" data-node="I471:19154;14293:1366" style="position:relative;flex-shrink:0;width:0.24rem;height:0.24rem">
+    <img alt="" draggable="false" src="assets/b2be0.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+   </div>
+  </div>
+ </div>
+</div>
+<div data-layer="首页内容" data-node="14:5547" id="feed" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:0.24rem;align-items:flex-start;left:0;top:1.29rem">
+ <div data-layer="上半部分" data-node="1:1385" style="align-content:stretch;display:flex;flex-direction:column;gap:0.16rem;align-items:center;position:relative;flex-shrink:0">
+  <div data-layer="首页_大图banner" data-node="1:1386" style="height:2.7rem;position:relative;flex-shrink:0;width:3.28rem">
+   <div data-layer="banner" data-node="I1:1386;14293:1919" style="position:absolute;inset:0;overflow:clip;border-radius:0.1rem">
+    <div data-node="I1:1386;25393:176447" style="position:absolute;height:2.7rem;left:0;top:0;width:3.28rem">
+     <img alt="" draggable="false" src="assets/a13d5.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%"/>
+    </div>
+    <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+     <img alt="" draggable="false" src="assets/5bafa.webp" style="position:absolute;height:100%;left:-45.48%;max-width:none;top:0;width:146.34%"/>
+    </div>
+    <div data-layer="遮罩" data-node="I1:1386;14293:1921" style="position:absolute;height:1.6rem;left:0;top:1.1rem;width:3.28rem;background-image:linear-gradient(to bottom,rgba(28,91,94,0),rgba(28,91,94,0.6) 51.042%,#1c5b5e)">
+    </div>
+    <div data-node="I1:1386;25393:177073" style="position:absolute;align-content:stretch;display:flex;gap:0.02rem;align-items:center;left:0.16rem;top:1.99rem">
+     <p data-node="I1:1386;14293:1922" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:500;line-height:0.28rem;font-style:normal;position:relative;flex-shrink:0;font-size:0.2rem;color:white;white-space:nowrap">
+      塞勒特大陆
+     </p>
+     <div data-layer="标签_游戏名称后用" data-node="I1:1386;15394:32674" style="background-color:rgba(255,255,255,0.2);align-content:stretch;display:flex;align-items:center;justify-content:center;overflow:clip;padding-inline:0.04rem;padding-block:0.01rem;position:relative;border-radius:0.04rem;flex-shrink:0">
+      <p data-node="I1:1386;15394:32674;14293:2069" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.14rem;font-style:normal;opacity:0.8;position:relative;flex-shrink:0;font-size:0.1rem;color:white;white-space:nowrap">
+       测试
+      </p>
+     </div>
+    </div>
+    <p data-node="I1:1386;14293:1923" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.17rem;left:0.16rem;font-style:normal;font-size:0.12rem;color:rgba(255,255,255,0.7);top:2.31rem;width:2.3rem">
+     一款风靡全球的3D沙盒游戏
+    </p>
+    <p data-node="I1:1386;14293:1924" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.12rem;font-style:normal;right:0.16rem;font-size:0.1rem;color:rgba(255,255,255,0.7);text-align:right;top:2.34rem;white-space:nowrap">
+     1036万评价
+    </p>
+    <div data-layer="starscore" data-node="I1:1386;14293:1925" style="position:absolute;height:0.28rem;left:2.63rem;top:2rem;width:0.50086rem">
+     <p data-node="I1:1386;14293:1925;14293:1515" style="overflow-wrap:break-word;position:absolute;font-family:Score,sans-serif;font-weight:600;inset:0 0 0 30.61%;line-height:0.28rem;font-style:normal;font-size:0.25rem;color:white">
+      8.8
+     </p>
+    </div>
+    <div data-node="I1:1386;39209:326072" style="position:absolute;align-content:stretch;display:flex;gap:0.04rem;align-items:flex-start;left:0.16rem;top:1.77rem">
+     <div data-layer="Component 4" data-node="I1:1386;14293:1927" style="border-width:0.005rem;border-style:solid;border-color:white;align-content:stretch;display:flex;gap:0.02rem;align-items:center;padding-inline:0.04rem;padding-block:0.01rem;position:relative;border-radius:0.03rem;flex-shrink:0">
+      <p data-node="I1:1386;14293:1927;14293:1505" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.14rem;font-style:normal;position:relative;flex-shrink:0;font-size:0.1rem;color:white;white-space:nowrap">
+       今日推荐
+      </p>
+     </div>
+     <div data-layer="Component 5" data-node="I1:1386;39209:325993" style="border-width:0.005rem;border-style:solid;border-color:white;align-content:stretch;display:flex;gap:0.02rem;align-items:center;padding-inline:0.04rem;padding-block:0.01rem;position:relative;border-radius:0.03rem;flex-shrink:0">
+      <p data-node="I1:1386;39209:325993;14293:1505" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.14rem;font-style:normal;position:relative;flex-shrink:0;font-size:0.1rem;color:white;white-space:nowrap">
+       编辑推荐
+      </p>
+     </div>
+    </div>
+   </div>
+   <div data-layer="label_recommend" data-node="I1:1386;40442:377576" style="position:absolute;background-color:rgba(0,0,0,0.4);align-content:stretch;display:flex;gap:0.02rem;align-items:center;left:0.08rem;padding-inline:0.06rem;padding-block:0.03rem;border-radius:0.04rem;top:0.08rem">
+    <p data-node="I1:1386;40442:377578" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.14rem;font-style:normal;position:relative;flex-shrink:0;font-size:0.1rem;color:white;white-space:nowrap">
+     近期10万人下载
+    </p>
+   </div>
+  </div>
+  <div data-layer="金刚区" data-node="1:1387" style="height:0.32rem;position:relative;flex-shrink:0;width:3.6rem">
+   <div data-layer="list" data-node="1:1388" style="position:absolute;align-content:stretch;display:flex;gap:0.08rem;align-items:flex-start;left:0.16rem;top:0">
+    <div data-layer="首页_金刚区" data-node="1:1389" style="background-color:white;align-content:stretch;display:flex;gap:0.04rem;align-items:center;padding-inline:0.1rem;padding-block:0.06rem;position:relative;border-radius:0.1rem;flex-shrink:0">
+     <div data-layer="icon_发布会" data-node="I1:1389;14293:1511" style="overflow:clip;position:relative;flex-shrink:0;width:0.18rem;height:0.18rem">
+      <div data-node="I1:1389;14293:1511;14293:641" style="position:absolute;display:contents;left:0.01rem;top:0.01rem">
+       <div data-node="I1:1389;14293:1511;14293:642" style="position:absolute;background-color:rgba(35,194,104,0.8);height:0.02rem;left:0.01rem;border-radius:0.01rem;top:0.03rem;width:0.16rem">
+       </div>
+       <div data-node="I1:1389;14293:1511;14293:643" style="position:absolute;background-color:rgba(35,194,104,0.8);height:0.08rem;left:0.02rem;border-bottom-left-radius:0.01rem;border-bottom-right-radius:0.01rem;top:0.05rem;width:0.14rem">
+       </div>
+       <div data-node="I1:1389;14293:1511;14293:644" style="position:absolute;display:flex;height:0.07562rem;align-items:center;justify-content:center;left:0.0469rem;top:0.1018rem;width:0.06098rem">
+        <div style="flex:none;rotate:30deg">
+         <div style="background-color:rgba(35,194,104,0.8);height:0.07rem;position:relative;border-radius:0.56rem;width:0.03rem">
+         </div>
+        </div>
+       </div>
+       <div data-node="I1:1389;14293:1511;14293:645" style="position:absolute;display:flex;height:0.07562rem;align-items:center;justify-content:center;left:0.0694rem;top:0.1018rem;width:0.06098rem">
+        <div style="scale:1 -1;flex:none;rotate:150deg">
+         <div style="background-color:rgba(35,194,104,0.8);height:0.07rem;position:relative;border-radius:0.51rem;width:0.03rem">
+         </div>
+        </div>
+       </div>
+       <div data-node="I1:1389;14293:1511;14293:646" style="position:absolute;background-color:rgba(35,194,104,0.8);left:0.08rem;border-top-left-radius:0.19rem;border-top-right-radius:0.19rem;width:0.02rem;height:0.02rem;top:0.01rem">
+       </div>
+       <div data-node="I1:1389;14293:1511;14293:647" style="overflow-wrap:break-word;position:absolute;display:flex;flex-direction:column;font-family:SourceHan,sans-serif;font-weight:900;justify-content:center;line-height:0;left:0.03rem;font-style:normal;font-size:0.05rem;color:white;top:0.085rem;white-space:nowrap;translate:0 -50%">
+        <p style="line-height:0.12rem">
+         NEW
+        </p>
+       </div>
+      </div>
+     </div>
+     <div data-node="I1:1389;33907:263458" style="overflow-wrap:break-word;align-content:stretch;display:flex;font-family:SourceHan,sans-serif;font-weight:400;gap:0.01rem;align-items:center;font-style:normal;position:relative;flex-shrink:0;white-space:nowrap">
+      <p data-node="I1:1389;14293:1512" style="line-height:0.2rem;position:relative;flex-shrink:0;color:#3e403f;font-size:0.14rem">
+       抢先体验
+      </p>
+      <p data-node="I1:1389;14293:1513" style="line-height:0.14rem;position:relative;flex-shrink:0;color:#0aac3c;font-size:0.1rem">
+       ▪测试招募
+      </p>
+     </div>
+    </div>
+    <div data-layer="首页_金刚区" data-node="1:1390" style="background-color:white;align-content:stretch;display:flex;gap:0.04rem;align-items:center;padding-inline:0.1rem;padding-block:0.06rem;position:relative;border-radius:0.1rem;flex-shrink:0">
+     <div data-layer="攻略·工具箱" data-node="I1:1390;14293:1511" style="overflow:clip;position:relative;flex-shrink:0;width:0.18rem;height:0.18rem">
+      <div data-node="I1:1390;14293:1511;17290:63872" style="position:absolute;height:0.14rem;left:0.01rem;top:0.025rem;width:0.16rem">
+       <div style="position:absolute;inset:-7.14% 0 0 0">
+        <img alt="" draggable="false" src="assets/b4d37.svg" style="display:block;max-width:none;width:100%;height:100%"/>
+       </div>
+      </div>
+     </div>
+     <div data-node="I1:1390;33907:263458" style="align-content:stretch;display:flex;gap:0.01rem;align-items:center;position:relative;flex-shrink:0">
+      <p data-node="I1:1390;14293:1512" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.2rem;font-style:normal;position:relative;flex-shrink:0;color:#3e403f;font-size:0.14rem;white-space:nowrap">
+       攻略·工具箱
+      </p>
+     </div>
+    </div>
+    <div data-layer="首页_金刚区" data-node="1:1391" style="background-color:white;align-content:stretch;display:flex;gap:0.04rem;align-items:center;padding-inline:0.1rem;padding-block:0.06rem;position:relative;border-radius:0.1rem;flex-shrink:0">
+     <div data-layer="二次元2" data-node="I1:1391;14293:1511" style="position:relative;flex-shrink:0;width:0.18rem;height:0.18rem">
+      <img alt="" draggable="false" src="assets/76af7.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+     </div>
+     <div data-node="I1:1391;33907:263458" style="align-content:stretch;display:flex;gap:0.01rem;align-items:center;position:relative;flex-shrink:0">
+      <p data-node="I1:1391;14293:1512" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.2rem;font-style:normal;position:relative;flex-shrink:0;color:#3e403f;font-size:0.14rem;white-space:nowrap">
+       二次元频道
+      </p>
+     </div>
+    </div>
+    <div data-layer="首页_金刚区" data-node="1:1392" style="background-color:white;align-content:stretch;display:flex;gap:0.04rem;align-items:center;padding-inline:0.1rem;padding-block:0.06rem;position:relative;border-radius:0.1rem;flex-shrink:0">
+     <div data-layer="攻略·工具箱" data-node="I1:1392;14293:1511" style="overflow:clip;position:relative;flex-shrink:0;width:0.18rem;height:0.18rem">
+      <div data-node="I1:1392;14293:1511;17290:63872" style="position:absolute;height:0.14rem;left:0.01rem;top:0.025rem;width:0.16rem">
+       <div style="position:absolute;inset:-7.14% 0 0 0">
+        <img alt="" draggable="false" src="assets/b4d37.svg" style="display:block;max-width:none;width:100%;height:100%"/>
+       </div>
+      </div>
+     </div>
+     <div data-node="I1:1392;33907:263458" style="overflow-wrap:break-word;align-content:stretch;display:flex;font-family:SourceHan,sans-serif;font-weight:400;gap:0.01rem;align-items:center;font-style:normal;position:relative;flex-shrink:0;white-space:nowrap">
+      <p data-node="I1:1392;14293:1512" style="line-height:0.2rem;position:relative;flex-shrink:0;color:#3e403f;font-size:0.14rem">
+       抢先体验
+      </p>
+      <p data-node="I1:1392;14293:1513" style="line-height:0.14rem;position:relative;flex-shrink:0;color:#0aac3c;font-size:0.1rem">
+       ▪10月招募
+      </p>
+     </div>
+    </div>
+    <div data-layer="拖动交互_撑间距用" data-node="1:1393" style="background-color:white;opacity:0.0;position:relative;align-self:stretch;flex-shrink:0;width:0.08rem">
+    </div>
+   </div>
+   <div data-layer="home_icon_live_bg" data-node="1:1396" style="position:absolute;align-content:stretch;display:flex;gap:0.03rem;height:0.16rem;align-items:center;justify-content:flex-end;padding-left:0.06rem;padding-right:0.05rem;right:0.67rem;border-bottom-left-radius:0.08rem;border-top-left-radius:0.08rem;border-top-right-radius:0.07rem;top:-0.1rem;background-image:linear-gradient(to right,#ffe973,#ffd231)">
+    <p data-node="I1:1396;33920:263211" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:500;line-height:0.09rem;font-style:normal;position:relative;flex-shrink:0;color:#7e4718;font-size:0.09rem;white-space:nowrap">
+     星穹铁道300星琼兑换码
+    </p>
+   </div>
+  </div>
+  <div data-layer="新游（方形）" data-node="1:1397" style="background-color:white;height:0.76rem;position:relative;border-radius:0.1rem;flex-shrink:0;width:3.28rem">
+   <div data-layer="图" data-node="1:1398" style="position:absolute;height:0.44rem;left:0.16rem;border-radius:0.08rem;top:0.16rem;width:0.59rem">
+    <picture style="display:contents"><source media="(prefers-reduced-motion: reduce)" srcset="assets/b62ef-still.webp"/><img alt="" draggable="false" src="assets/b62ef.gif" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.08rem;width:100%;height:100%"/></picture>
+   </div>
+   <div data-layer="文字" data-node="1:1399" style="overflow-wrap:break-word;position:absolute;display:contents;font-family:SourceHan,sans-serif;font-weight:400;left:0.85rem;font-style:normal;top:0.18rem">
+    <p data-node="1:1400" style="position:absolute;line-height:0.21rem;left:0.85rem;color:#0aac3c;font-size:0.14rem;top:0.18rem;width:2.03rem">
+     《代号矮人世界》定档3.17测试
+    </p>
+    <p data-node="1:1401" style="position:absolute;line-height:0.18rem;left:0.85rem;color:#3e403f;font-size:0.12rem;top:0.405rem;width:1.89055rem">
+     通行证军需要更新，惊喜等你发现
+    </p>
+   </div>
+   <div data-layer="home_icon_arrow_gray" data-node="1:1402" style="position:absolute;left:3rem;width:0.12rem;height:0.12rem;top:0.32rem">
+    <img alt="" draggable="false" src="assets/11e77.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+   </div>
+  </div>
+  <div data-layer="最近常玩" data-node="1:1403" style="background-color:white;height:1.6rem;overflow:clip;position:relative;border-radius:0.1rem;flex-shrink:0;width:3.28rem">
+   <div data-layer="title_box" data-node="1:1404" style="position:absolute;height:0.36rem;left:0;top:0.04rem;width:3.28rem">
+    <div data-layer="home_icon_arrow_black" data-node="1:1405" style="position:absolute;left:0.76rem;width:0.12rem;height:0.12rem;top:50%;translate:0 -50%">
+     <img alt="" draggable="false" src="assets/405df.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+    </div>
+    <div data-layer="home_icon_more01" data-node="1:1406" style="position:absolute;left:2.98rem;width:0.14rem;height:0.14rem;top:0.12rem">
+     <img alt="" draggable="false" src="assets/b66fe.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+    </div>
+    <p data-node="1:1407" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:500;line-height:0.21rem;left:0.16rem;font-style:normal;color:#131715;font-size:0.15rem;top:calc(50% - 0.1rem);white-space:nowrap">
+     最近常玩
+    </p>
+    <div data-layer="勋章" data-node="1:1408" style="position:absolute;align-content:stretch;display:flex;gap:0.02rem;height:0.2rem;align-items:center;justify-content:flex-end;overflow:clip;padding-inline:0.06rem;right:0.38rem;border-radius:0.1rem;top:0.08rem;background-image:linear-gradient(to right,rgba(246,245,245,0),#f6f5f5)">
+     <div data-layer="home_icon_dna" data-node="1:1409" style="position:relative;flex-shrink:0;width:0.16rem;height:0.16rem">
+      <img alt="" draggable="false" src="assets/d628d.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+     </div>
+     <div data-node="1:1417" style="align-content:stretch;display:flex;align-items:center;position:relative;flex-shrink:0">
+      <p data-node="1:1418" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.12rem;font-style:normal;position:relative;flex-shrink:0;color:#3e403f;font-size:0.11rem;white-space:nowrap">
+       我的游戏DNA
+      </p>
+     </div>
+    </div>
+   </div>
+   <div data-layer="最近玩过" data-node="1:1420" style="position:absolute;height:0.56rem;left:0;top:0.44rem;width:2.56rem">
+    <div data-node="1:1421" style="position:absolute;left:0.16rem;border-radius:0.12rem;width:0.56rem;height:0.56rem;top:0">
+     <img alt="" draggable="false" src="assets/ea3b1.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.12rem;width:100%;height:100%"/>
+    </div>
+    <div data-layer="home_icon_cloudgame" data-node="1:1422" style="position:absolute;left:0.56rem;width:0.18rem;height:0.18rem;top:-0.02rem">
+     <img alt="" draggable="false" src="assets/8a238.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+    </div>
+    <div data-node="1:1423" style="position:absolute;display:contents;left:0.86rem;top:-0.02rem">
+     <div data-node="1:1424" style="position:absolute;left:0.86rem;border-radius:0.12rem;width:0.56rem;height:0.56rem;top:0">
+      <img alt="" draggable="false" src="assets/6858a.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.12rem;width:100%;height:100%"/>
+     </div>
+     <div data-layer="home_icon_cloudgame" data-node="1:1425" style="position:absolute;left:1.26rem;width:0.18rem;height:0.18rem;top:-0.02rem">
+      <div data-node="I1:1425;18280:81318" style="position:absolute;background-color:rgba(62,64,63,0.5);inset:0 0 16.67% 0;border-bottom-left-radius:0.06rem;border-top-left-radius:0.02rem;border-top-right-radius:0.06rem">
+      </div>
+      <div data-node="I1:1425;18280:81319" style="position:absolute;inset:83.33% 0 0 88.89%">
+       <img alt="" draggable="false" src="assets/1f1de.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+      </div>
+      <p data-node="I1:1425;18280:81320" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:500;inset:0 22.22% 22.22% 22.22%;line-height:0.14rem;font-style:normal;font-size:0.1rem;color:white;white-space:nowrap">
+       云
+      </p>
+     </div>
+    </div>
+    <div data-node="1:1426" style="position:absolute;display:contents;left:1.56rem;top:0">
+     <div data-node="1:1427" style="position:absolute;left:1.56rem;border-radius:0.12rem;width:0.56rem;height:0.56rem;top:0">
+      <img alt="" draggable="false" src="assets/b0d36.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.12rem;width:100%;height:100%"/>
+     </div>
+    </div>
+    <div data-node="1:1428" style="position:absolute;left:2.26rem;border-radius:0.12rem;width:0.56rem;height:0.56rem;top:0">
+     <img alt="" draggable="false" src="assets/4e764.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.12rem;width:100%;height:100%"/>
+    </div>
+    <div data-node="1:1429" style="position:absolute;left:2.96rem;border-radius:0.12rem;width:0.56rem;height:0.56rem;top:0">
+     <img alt="" draggable="false" src="assets/87f5b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.12rem;width:100%;height:100%"/>
+    </div>
+    <div data-node="1:1430" style="position:absolute;background-color:white;height:0.26rem;left:3.56rem;top:0.14rem;width:0.1rem">
+    </div>
+   </div>
+   <div data-node="1:1431" style="position:absolute;height:0.56rem;left:2.48rem;top:0.44rem;width:0.8rem">
+    <div data-node="1:1432" style="position:absolute;height:0.58rem;left:0;top:0;width:0.8rem;background-image:linear-gradient(to left,white,rgba(255,255,255,0.95))">
+    </div>
+    <div data-node="1:1433" style="position:absolute;display:contents;left:0.08rem;top:0">
+     <div data-layer="zaixianwan_ic" data-node="1:1434" style="position:absolute;left:0.08rem;width:0.56rem;height:0.56rem;top:0">
+      <img alt="" draggable="false" src="assets/01316.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+     </div>
+     <div data-layer="zaixianwan_ic" data-node="1:1437" style="position:absolute;left:0.16rem;width:0.4rem;height:0.4rem;top:0.08rem">
+      <div data-node="1:1438" style="position:absolute;display:flex;align-items:center;justify-content:center;left:0.0087rem;width:0.38589rem;height:0.38589rem;top:-0.0264rem">
+       <div style="flex:none;rotate:16.99deg">
+        <div data-layer="游戏管理" style="position:relative;width:0.30907rem;height:0.30907rem">
+         <img alt="" draggable="false" src="assets/a4dc4.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+        </div>
+       </div>
+      </div>
+      <p data-node="1:1448" style="overflow-wrap:break-word;position:absolute;font-family:YouShe,sans-serif;font-weight:400;line-height:0.18rem;left:0.01rem;font-style:normal;color:#3e403f;font-size:0.14rem;top:0.24rem;letter-spacing:-0.0028rem;white-space:nowrap">
+       在线玩
+      </p>
+     </div>
+    </div>
+   </div>
+   <div data-layer="最近常玩横幅" data-node="1:1449" style="position:absolute;background-color:#f6f5f5;height:0.32rem;left:0.16rem;border-radius:0.1rem;top:1.12rem;width:2.96rem">
+    <div data-node="I1:1449;14293:1471" style="position:absolute;align-content:stretch;display:flex;gap:0.08rem;align-items:center;left:0.12rem;top:0.06rem">
+     <p data-node="I1:1449;14293:1472" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.2rem;font-style:normal;position:relative;flex-shrink:0;color:#a7a8a7;font-size:0.11rem;white-space:nowrap">
+      从最近常玩启动游戏可获得爆米花~
+     </p>
+     <div data-node="I1:1449;14293:1473" style="grid-template-columns:max-content;grid-template-rows:max-content;display:inline-grid;line-height:0;place-items:start;position:relative;flex-shrink:0">
+      <p data-node="I1:1449;14293:1474" style="overflow-wrap:break-word;grid-column:1;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.2rem;margin-left:0;margin-top:0;font-style:normal;position:relative;grid-row:1;color:#0aac3c;font-size:0.1rem;white-space:nowrap">
+       去设置
+      </p>
+      <div data-layer="home_icon_arrow_green" data-node="I1:1449;14293:1475" style="grid-column:1;margin-left:0.3rem;margin-top:0.06rem;position:relative;grid-row:1;width:0.08rem;height:0.08rem">
+       <div data-node="I1:1449;14293:1476" style="position:absolute;display:flex;align-items:center;justify-content:center;right:0.01rem;width:0.05rem;height:0.05rem;top:50%;translate:0 -50%">
+        <div style="flex:none;rotate:45deg">
+         <div style="position:relative;width:0.03536rem;height:0.03536rem">
+          <div style="position:absolute;inset:-14.14%">
+           <img alt="" draggable="false" src="assets/2ce76.svg" style="display:block;max-width:none;width:100%;height:100%"/>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div data-layer="home_icon_close" data-node="I1:1449;14293:1477" style="position:absolute;inset:28.13% 3.04% 28.13% 92.23%">
+     <img alt="" draggable="false" src="assets/74e22.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div data-layer="插卡们" data-node="1:1455" style="align-content:stretch;display:flex;flex-direction:column;align-items:flex-start;padding-left:0.16rem;position:relative;flex-shrink:0;width:3.6rem">
+  <div data-layer="首页_广告插卡" data-node="1:1456" style="align-content:stretch;display:flex;flex-direction:column;isolation:isolate;align-items:flex-start;position:relative;flex-shrink:0">
+   <div data-layer="List_game" data-node="I1:1456;38583:354344" style="height:1.85rem;position:relative;flex-shrink:0;width:3.28rem;z-index:2">
+    <div data-layer="pic&amp;video" data-node="I1:1456;38583:354345" style="position:absolute;inset:0 0 0.27% 0;border-top-left-radius:0.1rem;border-top-right-radius:0.1rem">
+     <img alt="" draggable="false" src="assets/74e22.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-top-left-radius:0.1rem;border-top-right-radius:0.1rem;width:100%;height:100%"/>
+    </div>
+    <div data-layer="时间" data-node="I1:1456;38583:354354" style="position:absolute;inset:84.75% 2.44% 4.52% 85.67%;border-radius:0.04rem">
+    </div>
+    <div data-layer="btn_来自合作" data-node="I1:1456;38960:321353" style="position:absolute;background-color:rgba(0,0,0,0.3);inset:84.59% 2.44% 4.59% 77.74%;border-radius:0.04rem">
+     <p data-node="I1:1456;38960:321354" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:400;inset:15% 29.23% 15% 9.23%;line-height:0.14rem;font-style:normal;font-size:0.1rem;color:white;white-space:nowrap">
+      来自合作
+     </p>
+     <div data-node="I1:1456;38960:321355" style="position:absolute;display:flex;inset:30% 10.77% 30% 76.92%;align-items:center;justify-content:center">
+      <div style="flex:none;height:100cqw;rotate:90deg;width:100cqh">
+       <div data-layer="home_icon_drop down" style="position:relative;width:100%;height:100%">
+        <img alt="" draggable="false" src="assets/99fa5.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+   <div data-layer="game_intro" data-node="I1:1456;38583:354384" style="background-color:white;align-content:stretch;display:flex;flex-direction:column;gap:0.1rem;isolation:isolate;align-items:flex-start;padding-inline:0.16rem;padding-block:0.12rem;position:relative;border-bottom-left-radius:0.1rem;border-bottom-right-radius:0.1rem;flex-shrink:0;width:3.28rem;z-index:1">
+    <div data-node="I1:1456;38583:354388" style="height:0.52rem;position:relative;flex-shrink:0;width:2.96rem;z-index:3">
+     <div data-layer="icon_game" data-node="I1:1456;38583:354389" style="position:absolute;border-color:#eee;border-width:0.005rem;border-style:solid;left:0;border-radius:0.12rem;width:0.52rem;height:0.52rem;top:0">
+      <img alt="" draggable="false" src="assets/8d426.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.12rem;width:100%;height:100%"/>
+     </div>
+     <div data-layer="标题区" data-node="I1:1456;38583:354390" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;height:0.52rem;align-items:flex-start;left:0.64rem;overflow:clip;padding-top:0.04rem;top:0;width:1.64rem">
+      <div data-node="I1:1456;38583:354392" style="align-content:stretch;display:flex;gap:0.02rem;align-items:center;position:relative;flex-shrink:0;width:100%">
+       <p data-node="I1:1456;38583:354393" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.18rem;font-style:normal;position:relative;flex-shrink:0;color:#131715;font-size:0.15rem;white-space:nowrap">
+        万国觉醒
+       </p>
+      </div>
+      <div data-layer="类型标签" data-node="I1:1456;38583:354395" style="align-content:stretch;display:flex;gap:0.04rem;height:0.21rem;align-items:flex-end;position:relative;flex-shrink:0;width:100%">
+       <div data-layer="特色标签" data-node="I1:1456;38583:354396" style="align-content:stretch;display:flex;gap:0.04rem;align-items:flex-start;position:relative;flex-shrink:0">
+        <div data-layer="小标签_游戏类型（高17）" data-node="I1:1456;38583:354398" style="border-width:.01rem;border-color:rgba(35,194,104,0.6);border-style:solid;align-content:stretch;display:flex;align-items:flex-start;padding-inline:0.04rem;padding-block:0.015rem;position:relative;border-radius:0.04rem;flex-shrink:0">
+         <p data-node="I1:1456;38583:354398;14293:1496" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:500;line-height:0.14rem;font-style:normal;position:relative;flex-shrink:0;color:#0aac3c;font-size:0.1rem;white-space:nowrap">
+          Steam神作
+         </p>
+        </div>
+       </div>
+       <div data-layer="普通标签" data-node="I1:1456;38583:354406" style="align-content:stretch;display:flex;gap:0.04rem;align-items:flex-start;position:relative;flex-shrink:0">
+        <div data-layer="小标签_游戏类型（高17）" data-node="I1:1456;38583:354407" style="border-width:0.005rem;border-color:rgba(207,209,208,0.8);border-style:solid;align-content:stretch;display:flex;align-items:flex-start;padding-inline:0.04rem;padding-block:0.015rem;position:relative;border-radius:0.04rem;flex-shrink:0">
+         <p data-node="I1:1456;38583:354407;14293:1496" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.14rem;font-style:normal;position:relative;flex-shrink:0;color:#a7a8a7;font-size:0.1rem;white-space:nowrap">
+          卡牌
+         </p>
+        </div>
+        <div data-layer="小标签_游戏类型（高17）" data-node="I1:1456;38583:354409" style="border-width:0.005rem;border-color:rgba(207,209,208,0.8);border-style:solid;align-content:stretch;display:flex;align-items:flex-start;padding-inline:0.04rem;padding-block:0.015rem;position:relative;border-radius:0.04rem;flex-shrink:0">
+         <p data-node="I1:1456;38583:354409;14293:1496" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.14rem;font-style:normal;position:relative;flex-shrink:0;color:#a7a8a7;font-size:0.1rem;white-space:nowrap">
+          角色扮演
+         </p>
+        </div>
+       </div>
+      </div>
+     </div>
+     <div data-layer="part_score+" data-node="I1:1456;38583:354410" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:0.02rem;align-items:flex-end;overflow:clip;right:0;border-radius:0.41rem;top:0.12rem">
+      <div data-node="1:596" style="background-color:#23c268;height:0.28rem;position:relative;border-radius:0.1rem;flex-shrink:0;width:0.6rem">
+       <p data-node="1:597" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:500;line-height:0.18rem;left:0.43rem;font-style:normal;font-size:0.13rem;text-align:right;color:white;top:0.05rem;white-space:nowrap;translate:-100% 0">
+        下载
+       </p>
+      </div>
+     </div>
+    </div>
+    <div data-node="I1:1456;38583:354414" style="align-content:stretch;display:flex;align-items:flex-start;padding-bottom:0.06rem;position:relative;flex-shrink:0;z-index:2">
+     <p data-node="I1:1456;38583:354415" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.14rem;font-style:normal;position:relative;flex-shrink:0;color:#7a7d7a;font-size:0.12rem;white-space:nowrap">
+      从攻城这件小事开始，缔造你的王国！
+     </p>
+    </div>
+    <div data-node="I1:1456;40385:366555" style="align-content:stretch;display:flex;flex-direction:column;align-items:flex-start;padding-top:0.04rem;position:relative;flex-shrink:0;z-index:1">
+     <div data-node="I1:1456;40385:366556" style="background-color:rgba(35,194,104,0.08);align-content:stretch;display:flex;gap:0.06rem;height:0.36rem;align-items:center;justify-content:center;position:relative;border-radius:0.1rem;flex-shrink:0;width:2.96rem">
+      <div data-layer="search_icon_refresh" data-node="I1:1456;40385:366557" style="position:relative;flex-shrink:0;width:0.14rem;height:0.14rem">
+       <img alt="" draggable="false" src="assets/0f03f.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+      </div>
+      <p data-node="I1:1456;40385:366558" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.18rem;font-style:normal;position:relative;flex-shrink:0;color:#0aac3c;font-size:0.13rem;text-align:right;width:0.39661rem">
+       换一换
+      </p>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+<div data-layer="status bar_android" data-node="471:19161" id="status" style="position:absolute;background-color:#459296;height:0.25rem;left:50%;top:0;width:3.6rem;translate:-50% 0">
+ <div data-layer="status bar contents" data-node="I471:19161;14293:1300" style="position:absolute;display:contents;left:calc(50% + 1.21rem);top:calc(50% + 0.005rem);translate:-50% -50%">
+  <div data-layer="bounds" data-node="I471:19161;14293:1301" style="position:absolute;height:0.24rem;left:calc(50% + 1.21rem);top:calc(50% + 0.005rem);width:1.18rem;translate:-50% -50%">
+   <img alt="" draggable="false" src="assets/ca339.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+  </div>
+  <div data-layer="wifi" data-node="I471:19161;14293:1302" style="position:absolute;height:0.12rem;left:calc(50% + 0.78rem);top:calc(50% + 0.005rem);width:0.16rem;translate:-50% -50%">
+   <img alt="" draggable="false" src="assets/71c5e.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+  </div>
+  <div data-layer="reception" data-node="I471:19161;14293:1314" style="position:absolute;left:calc(50% + 1.02rem);width:0.12rem;height:0.12rem;top:calc(50% + 0.005rem);translate:-50% -50%">
+   <img alt="" draggable="false" src="assets/9a4b2.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+  </div>
+  <div data-layer="battery" data-node="I471:19161;14293:1320" style="position:absolute;height:0.13rem;left:calc(50% + 1.26rem);top:50%;width:0.08rem;translate:-50% -50%">
+   <img alt="" draggable="false" src="assets/e074b.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+  </div>
+  <div data-layer="time" data-node="I471:19161;14293:1327" style="position:absolute;display:contents;left:calc(50% + 1.555rem);top:calc(50% + 0.01rem);translate:-50% -50%">
+   <p data-node="I471:19161;14293:1328" style='overflow-wrap:break-word;position:absolute;font-family:Roboto,Arial,sans-serif;font-weight:400;font-weight:400;height:0.15rem;line-height:normal;left:calc(50% + 1.39rem);opacity:0.9;font-size:0.13rem;color:white;top:calc(50% - 0.065rem);width:0.33rem;font-variation-settings:"wdth" 100'>
+    12:30
+   </p>
+  </div>
+ </div>
+</div>
+<div data-node="2441:14194" id="tabbar" style="position:absolute;background-color:white;bottom:0;height:0.54rem;left:0;width:3.6rem">
+ <div data-layer="1" data-node="2441:14201" style="position:absolute;align-content:stretch;display:flex;gap:0.1rem;height:0.54rem;align-items:center;justify-content:center;left:0;padding-inline:0.06rem;top:0">
+  <div data-layer="首页-爆米花" data-node="2441:14202" style="align-content:stretch;display:flex;flex-direction:column;height:100%;align-items:center;justify-content:center;position:relative;flex-shrink:0;width:0.616rem">
+   <div data-layer="tabbar_icon_home_s" data-node="2441:14139" style="position:relative;flex-shrink:0;width:0.4rem;height:0.4rem">
+    <div data-layer="tabbar_icon_home_s" data-node="2441:14140" style="position:absolute;left:0.03rem;overflow:clip;border-radius:0.5rem;width:0.34rem;height:0.34rem;top:0.03rem">
+     <div data-node="2441:14141" style="position:absolute;left:0;border-radius:0.27rem;width:0.34rem;height:0.34rem;top:0;background-image:linear-gradient(153.4349402851857deg, rgb(85, 227, 118) 10.981%, rgb(35, 194, 104) 94.314%)">
+     </div>
+     <div data-layer="桌面图标_工具服务_前景  适配小米" data-node="2441:14142" style="position:absolute;height:0.29rem;left:0.03rem;overflow:clip;top:0.05rem;width:0.3rem">
+      <div data-layer="Clip path group" data-node="2441:14143" style="position:absolute;display:contents;inset:44.08% 16.82% -10.56% 16.69%">
+       <div data-layer="Group" data-node="2441:14144" style="position:absolute;inset:44.08% 16.82% -10.56% 16.69%">
+        <div style="position:absolute;inset:0 0 -0.76% 0">
+         <img alt="" draggable="false" src="assets/2e59b.svg" style="display:block;max-width:none;width:100%;height:100%"/>
+        </div>
+       </div>
+      </div>
+      <div data-layer="Vector" data-node="2441:14149" style="position:absolute;inset:0.9% 4.59% 5.54% 2.31%">
+       <img alt="" draggable="false" src="assets/673b1.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+      </div>
+      <div data-layer="Vector" data-node="2441:14150" style="position:absolute;inset:0.89% 4.59% 43.39% 2.31%">
+       <img alt="" draggable="false" src="assets/6d8a8.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+      </div>
+      <div data-layer="Vector" data-node="2441:14151" style="position:absolute;inset:0.87% 4.62% 43.39% 2.28%">
+       <div style="position:absolute;inset:-0.93% -0.54%">
+        <img alt="" draggable="false" src="assets/b4edb.svg" style="display:block;max-width:none;width:100%;height:100%"/>
+       </div>
+      </div>
+      <div data-layer="Vector" data-node="2441:14152" style="position:absolute;inset:19.62% 34.02% 74.1% 54.48%">
+       <img alt="" draggable="false" src="assets/13776.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+      </div>
+      <div data-layer="Vector" data-node="2441:14153" style="position:absolute;inset:37.16% 43.24% 56.98% 47.73%">
+       <img alt="" draggable="false" src="assets/d0120.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+      </div>
+      <div data-layer="Vector" data-node="2441:14154" style="position:absolute;inset:27.9% 18.91% 62.92% 69.72%">
+       <img alt="" draggable="false" src="assets/b218e.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+      </div>
+      <div data-layer="Vector" data-node="2441:14155" style="position:absolute;inset:8.28% 42.78% 83.87% 48.54%">
+       <img alt="" draggable="false" src="assets/09890.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+      </div>
+      <div data-layer="Vector" data-node="2441:14156" style="position:absolute;inset:22.43% 57.45% 70.14% 35.36%">
+       <img alt="" draggable="false" src="assets/94d6c.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+      </div>
+      <div data-layer="Vector" data-node="2441:14157" style="position:absolute;inset:28.99% 77.17% 64.03% 12.67%">
+       <img alt="" draggable="false" src="assets/37fab.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+      </div>
+      <div data-layer="Vector" data-node="2441:14158" style="position:absolute;inset:24.52% 74.17% 71.45% 18.57%">
+       <div style="position:absolute;inset:-8.14% -4.37%">
+        <img alt="" draggable="false" src="assets/d82ca.svg" style="display:block;max-width:none;width:100%;height:100%"/>
+       </div>
+      </div>
+      <div data-layer="Vector" data-node="2441:14159" style="position:absolute;inset:15.27% 53.88% 77.9% 34.75%">
+       <div style="position:absolute;inset:-4.82% -2.79%">
+        <img alt="" draggable="false" src="assets/e0367.svg" style="display:block;max-width:none;width:100%;height:100%"/>
+       </div>
+      </div>
+      <div data-layer="Vector" data-node="2441:14160" style="position:absolute;inset:28.08% 40.95% 63.27% 44.13%">
+       <div style="position:absolute;inset:-3.8% -2.13%">
+        <img alt="" draggable="false" src="assets/d2f26.svg" style="display:block;max-width:none;width:100%;height:100%"/>
+       </div>
+      </div>
+      <div data-layer="Vector" data-node="2441:14161" style="position:absolute;inset:39.4% 52.2% 18.29% 6.31%">
+       <img alt="" draggable="false" src="assets/f0f76.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+      </div>
+      <div data-layer="Vector" data-node="2441:14162" style="position:absolute;inset:50.11% 68.96% 34.68% 16.34%">
+       <img alt="" draggable="false" src="assets/f8962.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+      </div>
+      <div data-layer="Vector" data-node="2441:14163" style="position:absolute;inset:39.4% 52.2% 18.29% 6.31%">
+       <div style="position:absolute;inset:-1.3% -1.29%">
+        <img alt="" draggable="false" src="assets/e3f2b.svg" style="display:block;max-width:none;width:100%;height:100%"/>
+       </div>
+      </div>
+      <div data-layer="Vector" data-node="2441:14164" style="position:absolute;inset:45.26% 6.01% 21.27% 61.19%">
+       <div style="position:absolute;inset:-2.88% -4.63% -2.88% -2.85%">
+        <img alt="" draggable="false" src="assets/7810d.svg" style="display:block;max-width:none;width:100%;height:100%"/>
+       </div>
+      </div>
+      <div data-layer="Vector" data-node="2441:14165" style="position:absolute;inset:53.92% 22.43% 35.95% 67.77%">
+       <img alt="" draggable="false" src="assets/a7064.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+      </div>
+      <div data-layer="Vector" data-node="2441:14166" style="position:absolute;inset:45.26% 6.01% 21.27% 61.19%">
+       <img alt="" draggable="false" src="assets/3c869.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div data-layer="新奇分类-置灰" data-node="2441:14204" style="align-content:stretch;display:flex;flex-direction:column;gap:0.03rem;height:100%;align-items:center;justify-content:center;position:relative;flex-shrink:0;width:0.616rem">
+   <div style="position:relative;flex-shrink:0;width:0.24rem;height:0.24rem">
+    <div data-node="2441:14174" style="position:absolute;left:0.02rem;width:0.2rem;height:0.2rem;top:0.02rem">
+     <img alt="" draggable="false" src="assets/58bb6.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+    </div>
+   </div>
+   <p data-node="2441:14206" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.12rem;font-style:normal;position:relative;flex-shrink:0;font-size:0.1rem;color:#3e403f;text-align:left;white-space:nowrap">
+    新奇·分类
+   </p>
+  </div>
+  <div data-layer="排行榜-置灰" data-node="2441:14207" style="align-content:stretch;display:flex;flex-direction:column;gap:0.03rem;height:100%;align-items:center;justify-content:center;position:relative;flex-shrink:0;width:0.616rem">
+   <div style="position:relative;flex-shrink:0;width:0.24rem;height:0.24rem">
+    <img alt="" draggable="false" src="assets/5e557.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+   </div>
+   <p data-node="2441:14209" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.12rem;font-style:normal;position:relative;flex-shrink:0;font-size:0.1rem;color:#3e403f;text-align:left;white-space:nowrap">
+    排行榜
+   </p>
+  </div>
+  <div data-layer="社区-置灰" data-node="2441:14210" style="align-content:stretch;display:flex;flex-direction:column;gap:0.03rem;height:100%;align-items:center;justify-content:center;position:relative;flex-shrink:0;width:0.616rem">
+   <div style="position:relative;flex-shrink:0;width:0.24rem;height:0.24rem">
+    <img alt="" draggable="false" src="assets/97738.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+   </div>
+   <p data-node="2441:14212" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.12rem;font-style:normal;position:relative;flex-shrink:0;font-size:0.1rem;color:#3e403f;text-align:left;white-space:nowrap">
+    爆友社区
+   </p>
+  </div>
+  <div data-layer="我的-置灰" data-node="2441:14213" style="align-content:stretch;display:flex;flex-direction:column;gap:0.03rem;height:100%;align-items:center;justify-content:center;position:relative;flex-shrink:0;width:0.616rem">
+   <div data-layer="tabbar_icon_me" data-node="2441:14214" style="position:relative;flex-shrink:0;width:0.24rem;height:0.24rem">
+    <div data-node="I2441:14214;47981:73934" style="position:absolute;height:0.19rem;left:0.02rem;top:0.03rem;width:0.20001rem">
+     <img alt="" draggable="false" src="assets/9bca1.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+    </div>
+   </div>
+   <p data-node="2441:14215" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.12rem;font-style:normal;position:relative;flex-shrink:0;font-size:0.1rem;color:#3e403f;text-align:left;white-space:nowrap">
+    我的
+   </p>
+  </div>
+ </div>
+ <div data-node="2441:14216" style="position:absolute;height:0.005rem;left:50%;top:-0.005rem;width:3.6rem;translate:-50% 0">
+  <img alt="" draggable="false" src="assets/437a9.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+ </div>
+</div>
+</div><div id="floor" class="screen" hidden><div data-layer="top" data-node="471:19419" id="floorStatus" style="position:absolute;display:contents;left:0;top:0">
+ <div data-layer="status bar_android" data-node="471:19420" style="position:absolute;height:0.25rem;left:0;top:0;width:3.6rem">
+  <div data-layer="status bar contents" data-node="I471:19420;14293:1331" style="position:absolute;display:contents;right:0;top:0.01rem">
+   <div data-layer="bounds" data-node="I471:19420;14293:1332" style="position:absolute;height:0.24rem;right:0;top:0.01rem;width:1.18rem">
+    <img alt="" draggable="false" src="assets/ca339.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+   </div>
+   <div data-layer="wifi" data-node="I471:19420;14293:1333" style="position:absolute;height:0.12rem;right:0.94rem;top:0.07rem;width:0.16rem">
+    <img alt="" draggable="false" src="assets/0993e.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+   </div>
+   <div data-layer="reception" data-node="I471:19420;14293:1345" style="position:absolute;right:0.72rem;width:0.12rem;height:0.12rem;top:0.07rem">
+    <img alt="" draggable="false" src="assets/2db7e.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+   </div>
+   <div data-layer="battery" data-node="I471:19420;14293:1351" style="position:absolute;height:0.13rem;right:0.5rem;top:0.06rem;width:0.08rem">
+    <img alt="" draggable="false" src="assets/3815c.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+   </div>
+   <div data-layer="time" data-node="I471:19420;14293:1358" style="position:absolute;display:contents;right:0.08rem;top:0.06rem">
+    <p data-node="I471:19420;14293:1359" style='overflow-wrap:break-word;position:absolute;font-family:Roboto,Arial,sans-serif;font-weight:400;font-weight:400;height:0.15rem;line-height:normal;opacity:0.9;right:0.41rem;font-size:0.13rem;color:#131715;text-align:left;top:0.06rem;width:0.33rem;translate:100% 0;font-variation-settings:"wdth" 100'>
+     12:30
+    </p>
+   </div>
+  </div>
+ </div>
+</div>
+<div data-layer="列表" data-node="471:19421" id="history" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:0.24rem;align-items:flex-start;left:0;top:3.75rem">
+ <div data-layer="最近访问游戏" data-node="471:19422" style="height:1.4rem;position:relative;flex-shrink:0;width:3.6rem">
+  <div data-layer="te" data-node="471:19423" style="position:absolute;align-content:stretch;display:flex;align-items:center;left:0.16rem;top:0;width:3.44rem">
+   <div data-node="471:19424" style="align-content:stretch;display:flex;align-items:center;position:relative;flex-shrink:0">
+    <div data-node="471:19425" style="overflow-wrap:break-word;display:flex;flex-direction:column;font-family:SourceHan,sans-serif;font-weight:500;justify-content:center;line-height:0;font-style:normal;position:relative;flex-shrink:0;color:#131715;font-size:0.16rem;text-align:center;white-space:nowrap">
+     <p style="line-height:0.24rem">
+      最近访问的游戏
+     </p>
+    </div>
+    <div data-node="902:1274" style="position:relative;flex-shrink:0;width:0.12rem;height:0.12rem">
+     <img alt="" draggable="false" src="assets/54689.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+    </div>
+   </div>
+  </div>
+  <div data-layer="1" data-node="471:19431" style="position:absolute;align-content:stretch;display:flex;gap:0.12rem;align-items:flex-start;left:0;overflow:clip;padding-inline:0.16rem;top:0.26rem;width:3.6rem">
+   <div data-layer="游戏竖版列表" data-node="471:19432" style="height:1.14rem;position:relative;flex-shrink:0;width:0.62rem">
+    <div data-layer="游戏竖版列表" data-node="471:19433" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;align-items:flex-start;left:0;padding-block:0.08rem;top:0">
+     <div data-layer="pic" data-node="471:19434" style="position:relative;flex-shrink:0;width:0.62rem;height:0.62rem">
+      <div data-node="471:19435" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/9cbd5.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19436" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ad290.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19437" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/2ef7b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19438" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/06c04.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19439" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ac24b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19440" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/5e0ef.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19441" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/7c719.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19442" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/20cc7.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+     </div>
+     <div data-node="471:19443" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0;font-style:normal;position:relative;flex-shrink:0;color:#3e403f;font-size:0.12rem;text-align:center;width:0.64rem">
+      <p style="line-height:0.16rem;margin-bottom:0">
+       暗黑破坏神
+      </p>
+      <p style="line-height:0.16rem">
+       打开
+      </p>
+     </div>
+    </div>
+    <div data-layer="home_icon_minigame" data-node="1:1248" style="position:absolute;height:0.17rem;left:0.46rem;top:0.06rem;width:0.18rem">
+     <img alt="" draggable="false" src="assets/577a6.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+    </div>
+   </div>
+   <div data-layer="游戏竖版列表" data-node="471:19445" style="height:1.14rem;position:relative;flex-shrink:0;width:0.62rem">
+    <div data-layer="游戏竖版列表" data-node="471:19446" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;height:1.14rem;align-items:flex-start;left:0;padding-block:0.08rem;top:0">
+     <div data-layer="pic" data-node="471:19447" style="position:relative;flex-shrink:0;width:0.62rem;height:0.62rem">
+      <div data-node="471:19448" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/9cbd5.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19449" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ad290.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19450" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/2ef7b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19451" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/06c04.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19452" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ac24b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19453" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/5e0ef.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19454" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/7c719.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+     </div>
+     <p data-node="471:19456" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.18rem;font-style:normal;position:relative;flex-shrink:0;color:#3e403f;font-size:0.12rem;text-align:center;width:0.64rem">
+      王者荣耀
+     </p>
+    </div>
+    <div data-layer="home_icon_cloudgame" data-node="471:19457" style="position:absolute;height:0.17rem;left:0.46rem;top:0.06rem;width:0.18rem">
+     <div data-node="I471:19457;18280:81314" style="position:absolute;background-color:rgba(62,64,63,0.5);inset:0 0 16.67% 0;border-bottom-left-radius:0.06rem;border-top-left-radius:0.02rem;border-top-right-radius:0.06rem">
+     </div>
+     <div data-node="I471:19457;18280:81315" style="position:absolute;inset:83.33% 0 0 88.89%">
+      <img alt="" draggable="false" src="assets/cb9b9.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+     </div>
+     <p data-node="I471:19457;18280:81316" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:500;inset:0 22.22% 17.65% 22.22%;line-height:0.14rem;font-style:normal;font-size:0.1rem;color:white;text-align:left;white-space:nowrap">
+      快
+     </p>
+    </div>
+   </div>
+   <div data-layer="游戏竖版列表" data-node="471:19458" style="height:1.14rem;position:relative;flex-shrink:0;width:0.62rem">
+    <div data-layer="游戏竖版列表" data-node="471:19459" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;align-items:flex-start;left:0.0034rem;padding-block:0.08rem;top:0">
+     <div data-layer="pic" data-node="471:19460" style="position:relative;flex-shrink:0;width:0.62rem;height:0.62rem">
+      <div data-node="471:19461" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/9cbd5.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19462" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ad290.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19463" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/2ef7b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19464" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/06c04.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19465" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ac24b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19466" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/5e0ef.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+     </div>
+     <p data-node="471:19469" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.16rem;font-style:normal;position:relative;flex-shrink:0;color:#3e403f;font-size:0.12rem;text-align:center;width:0.64rem">
+      古今江湖(国风武侠)
+     </p>
+    </div>
+    <div data-layer="home_icon_cloudgame" data-node="471:19470" style="position:absolute;height:0.17rem;left:0.4634rem;top:0.06rem;width:0.18rem">
+     <div data-node="I471:19470;18280:81314" style="position:absolute;background-color:rgba(62,64,63,0.5);inset:0 0 16.67% 0;border-bottom-left-radius:0.06rem;border-top-left-radius:0.02rem;border-top-right-radius:0.06rem">
+     </div>
+     <div data-node="I471:19470;18280:81315" style="position:absolute;inset:83.33% 0 0 88.89%">
+      <img alt="" draggable="false" src="assets/cb9b9.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+     </div>
+     <p data-node="I471:19470;18280:81316" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:500;inset:0 22.22% 17.65% 22.22%;line-height:0.14rem;font-style:normal;font-size:0.1rem;color:white;text-align:left;white-space:nowrap">
+      云
+     </p>
+    </div>
+   </div>
+   <div data-layer="游戏竖版列表" data-node="471:19471" style="height:1.14rem;position:relative;flex-shrink:0;width:0.62rem">
+    <div data-layer="游戏竖版列表" data-node="471:19472" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;height:1.14rem;align-items:flex-start;left:0;padding-block:0.08rem;top:0">
+     <div data-layer="pic" data-node="471:19473" style="position:relative;flex-shrink:0;width:0.62rem;height:0.62rem">
+      <div data-node="471:19474" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/9cbd5.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19475" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ad290.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19476" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/2ef7b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19477" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/06c04.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19478" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ac24b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+     </div>
+     <p data-node="471:19482" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.18rem;font-style:normal;position:relative;flex-shrink:0;color:#3e403f;font-size:0.12rem;text-align:center;width:0.64rem">
+      大话西游
+     </p>
+    </div>
+   </div>
+   <div data-layer="游戏竖版列表" data-node="471:19484" style="height:1.14rem;position:relative;flex-shrink:0;width:0.62rem">
+    <div data-layer="游戏竖版列表" data-node="471:19485" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;height:1.14rem;align-items:flex-start;left:0;padding-block:0.08rem;top:0">
+     <div data-layer="pic" data-node="471:19486" style="position:relative;flex-shrink:0;width:0.62rem;height:0.62rem">
+      <div data-node="471:19487" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/9cbd5.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19488" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ad290.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19489" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/2ef7b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19490" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/06c04.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19491" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ac24b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19492" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/315fd.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+     </div>
+     <p data-node="471:19496" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.18rem;font-style:normal;position:relative;flex-shrink:0;color:#3e403f;font-size:0.12rem;text-align:center;width:0.64rem">
+      大话西游
+     </p>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div data-layer="最近访问游戏" data-node="471:19498" style="align-content:stretch;display:flex;flex-direction:column;gap:0.12rem;align-items:flex-start;overflow:clip;padding-inline:0.16rem;position:relative;flex-shrink:0;width:3.6rem">
+  <div data-layer="te" data-node="471:19499" style="align-content:stretch;display:flex;align-items:center;position:relative;flex-shrink:0;width:3.44rem">
+   <div data-node="471:19500" style="align-content:stretch;display:flex;align-items:center;position:relative;flex-shrink:0">
+    <div data-node="471:19501" style="overflow-wrap:break-word;display:flex;flex-direction:column;font-family:SourceHan,sans-serif;font-weight:500;justify-content:center;line-height:0;font-style:normal;position:relative;flex-shrink:0;color:#131715;font-size:0.16rem;text-align:center;white-space:nowrap">
+     <p style="line-height:0.19rem">
+      最近访问的活动
+     </p>
+    </div>
+    <div data-node="902:1274" style="position:relative;flex-shrink:0;width:0.12rem;height:0.12rem">
+     <img alt="" draggable="false" src="assets/54689.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+    </div>
+   </div>
+  </div>
+  <div data-layer="1" data-node="471:19507" style="align-content:stretch;display:flex;gap:0.12rem;align-items:flex-start;position:relative;flex-shrink:0">
+   <div data-layer="1" data-node="2441:10499" style="align-content:stretch;display:flex;flex-direction:column;gap:0.06rem;align-items:flex-start;position:relative;flex-shrink:0">
+    <div data-node="2441:10500" style="height:0.76rem;position:relative;flex-shrink:0;width:1.5rem">
+     <div data-node="2441:10501" style="position:absolute;height:0.76rem;left:0;border-radius:0.08rem;top:0;width:1.5rem">
+      <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:0.08rem">
+       <img alt="" draggable="false" src="assets/6089e.webp" style="position:absolute;height:110.53%;left:-9.5%;max-width:none;top:0;width:119%"/>
+      </div>
+     </div>
+    </div>
+    <div data-node="2441:10506" style="align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;align-items:flex-start;position:relative;flex-shrink:0">
+     <div data-node="2441:10507" style="height:0.36rem;position:relative;flex-shrink:0;width:1.5rem">
+      <p data-node="2441:10508" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.18rem;left:0;font-style:normal;font-size:0.13rem;color:#3e403f;top:0;width:1.5rem">
+       快爆社区初夏福利放送参与活动即有机会快爆社...
+      </p>
+     </div>
+    </div>
+   </div>
+   <div data-layer="363" data-node="471:19509" style="align-content:stretch;display:flex;flex-direction:column;gap:0.06rem;align-items:flex-start;position:relative;flex-shrink:0">
+    <div data-node="I471:19509;38012:290647" style="height:0.76rem;overflow:clip;position:relative;border-radius:0.08rem;flex-shrink:0;width:1.5rem">
+     <div data-node="I471:19509;38012:290649" style="position:absolute;height:0.76rem;left:0;border-radius:0.08rem;top:0;width:1.5rem">
+      <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:0.08rem">
+       <img alt="" draggable="false" src="assets/abc44.webp" style="position:absolute;height:110.53%;left:-9.5%;max-width:none;top:0;width:119%"/>
+      </div>
+     </div>
+    </div>
+    <div data-node="I471:19509;38012:290926" style="align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;align-items:flex-start;position:relative;flex-shrink:0">
+     <div data-node="I471:19509;38012:290880" style="height:0.36rem;position:relative;flex-shrink:0;width:1.5rem">
+      <p data-node="I471:19509;38012:290653" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.18rem;left:0;font-style:normal;font-size:0.13rem;color:#3e403f;text-align:left;top:0;width:1.5rem">
+       暑期粉丝节狂欢
+      </p>
+     </div>
+    </div>
+   </div>
+   <div data-layer="364" data-node="471:19510" style="align-content:stretch;display:flex;flex-direction:column;gap:0.06rem;align-items:flex-start;position:relative;flex-shrink:0">
+    <div data-node="I471:19510;38012:290647" style="height:0.76rem;position:relative;flex-shrink:0;width:1.5rem">
+     <div data-node="I471:19510;38012:290648" style="position:absolute;height:0.76rem;left:0;border-radius:0.08rem;top:0;width:1.5rem">
+      <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:0.08rem">
+       <img alt="" draggable="false" src="assets/6089e.webp" style="position:absolute;height:110.53%;left:-9.5%;max-width:none;top:0;width:119%"/>
+      </div>
+     </div>
+     <div data-node="I471:19510;38012:290652" style="position:absolute;height:0.76rem;left:0;border-radius:0.08rem;top:0;width:1.5rem">
+      <img alt="" draggable="false" src="assets/2b9f1.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.08rem;width:100%;height:100%"/>
+     </div>
+    </div>
+    <div data-node="I471:19510;38012:290926" style="align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;align-items:flex-start;position:relative;flex-shrink:0">
+     <div data-node="I471:19510;38012:290880" style="height:0.36rem;position:relative;flex-shrink:0;width:1.5rem">
+      <p data-node="I471:19510;38012:290653" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.18rem;left:0;font-style:normal;font-size:0.13rem;color:#3e403f;text-align:left;top:0;width:1.5rem">
+       快爆社区初夏福利放送参与活动即有机会快爆社...
+      </p>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div data-layer="最近访问游戏" data-node="471:19511" style="align-content:stretch;display:flex;flex-direction:column;gap:0.12rem;align-items:flex-start;overflow:clip;padding-inline:0.16rem;position:relative;flex-shrink:0;width:3.6rem">
+  <div data-layer="te" data-node="471:19512" style="align-content:stretch;display:flex;align-items:center;position:relative;flex-shrink:0;width:3.44rem">
+   <div data-node="471:19513" style="align-content:stretch;display:flex;align-items:center;position:relative;flex-shrink:0">
+    <div data-node="471:19514" style="overflow-wrap:break-word;display:flex;flex-direction:column;font-family:SourceHan,sans-serif;font-weight:400;justify-content:center;line-height:0;font-style:normal;position:relative;flex-shrink:0;color:#131715;font-size:0.16rem;text-align:center;white-space:nowrap">
+     <p style="line-height:0.19rem">
+      最近访问的帖子
+     </p>
+    </div>
+    <div data-node="902:1274" style="position:relative;flex-shrink:0;width:0.12rem;height:0.12rem">
+     <img alt="" draggable="false" src="assets/54689.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+    </div>
+   </div>
+  </div>
+  <div data-layer="1" data-node="471:19520" style="align-content:stretch;display:flex;gap:0.12rem;align-items:flex-start;overflow:clip;position:relative;flex-shrink:0">
+   <div data-layer="1" data-node="471:19521" style="align-content:stretch;display:flex;flex-direction:column;gap:0.06rem;align-items:flex-start;position:relative;flex-shrink:0">
+    <div data-node="I471:19521;38012:290647" style="height:0.76rem;position:relative;flex-shrink:0;width:1.5rem">
+     <div data-node="I471:19521;38012:290648" style="position:absolute;height:0.76rem;left:0;border-radius:0.08rem;top:0;width:1.5rem">
+      <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:0.08rem">
+       <img alt="" draggable="false" src="assets/6089e.webp" style="position:absolute;height:110.53%;left:-9.5%;max-width:none;top:0;width:119%"/>
+      </div>
+     </div>
+     <div data-node="I471:19521;38012:290652" style="position:absolute;height:0.76rem;left:0;border-radius:0.08rem;top:0;width:1.5rem">
+      <img alt="" draggable="false" src="assets/2b9f1.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.08rem;width:100%;height:100%"/>
+     </div>
+    </div>
+    <div data-node="I471:19521;38012:290926" style="align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;align-items:flex-start;position:relative;flex-shrink:0">
+     <div data-node="I471:19521;38012:290880" style="height:0.36rem;position:relative;flex-shrink:0;width:1.5rem">
+      <p data-node="I471:19521;38012:290653" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.18rem;left:0;font-style:normal;font-size:0.13rem;color:#3e403f;text-align:left;top:0;width:1.5rem">
+       快爆社区初夏福利放送参与活动即有机会快爆社...
+      </p>
+     </div>
+     <p data-node="I471:19521;38012:290794" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.14rem;font-style:normal;position:relative;flex-shrink:0;color:#a7a8a7;font-size:0.12rem;text-align:left;width:1.5rem">
+      来自 明日方舟
+     </p>
+    </div>
+   </div>
+   <div data-layer="363" data-node="471:19522" style="align-content:stretch;display:flex;flex-direction:column;gap:0.06rem;align-items:flex-start;position:relative;flex-shrink:0">
+    <div data-node="I471:19522;38012:290647" style="height:0.76rem;overflow:clip;position:relative;border-radius:0.08rem;flex-shrink:0;width:1.5rem">
+     <div data-node="I471:19522;38012:290649" style="position:absolute;height:0.76rem;left:0;border-radius:0.08rem;top:0;width:1.5rem">
+      <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:0.08rem">
+       <img alt="" draggable="false" src="assets/abc44.webp" style="position:absolute;height:110.53%;left:-9.5%;max-width:none;top:0;width:119%"/>
+      </div>
+     </div>
+     <div data-node="I471:19522;38012:290651" style="position:absolute;height:0.89rem;left:0;border-top-left-radius:0.08rem;border-top-right-radius:0.08rem;top:0;width:1.58rem">
+      <img alt="" draggable="false" src="assets/3f961.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-top-left-radius:0.08rem;border-top-right-radius:0.08rem;width:100%;height:100%"/>
+     </div>
+    </div>
+    <div data-node="I471:19522;38012:290926" style="align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;align-items:flex-start;position:relative;flex-shrink:0">
+     <div data-node="I471:19522;38012:290880" style="height:0.36rem;position:relative;flex-shrink:0;width:1.5rem">
+      <p data-node="I471:19522;38012:290653" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.18rem;left:0;font-style:normal;font-size:0.13rem;color:#3e403f;text-align:left;top:0;width:1.5rem">
+       暑期粉丝节狂欢快爆社区初夏福利
+      </p>
+     </div>
+     <p data-node="I471:19522;38012:290794" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.14rem;font-style:normal;position:relative;flex-shrink:0;color:#a7a8a7;font-size:0.12rem;text-align:left;width:1.5rem">
+      来自 光·遇
+     </p>
+    </div>
+   </div>
+   <div data-layer="364" data-node="471:19523" style="align-content:stretch;display:flex;flex-direction:column;gap:0.06rem;align-items:flex-start;position:relative;flex-shrink:0">
+    <div data-node="I471:19523;38012:290647" style="height:0.76rem;position:relative;flex-shrink:0;width:1.5rem">
+     <div data-node="I471:19523;38012:290648" style="position:absolute;height:0.76rem;left:0;border-radius:0.08rem;top:0;width:1.5rem">
+      <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:0.08rem">
+       <img alt="" draggable="false" src="assets/6089e.webp" style="position:absolute;height:110.53%;left:-9.5%;max-width:none;top:0;width:119%"/>
+      </div>
+     </div>
+     <div data-layer="评分角标" data-node="I471:19523;38012:290650" style="position:absolute;height:0.18rem;left:1.22rem;top:0;width:0.36rem">
+     </div>
+    </div>
+    <div data-node="I471:19523;38012:290926" style="align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;align-items:flex-start;position:relative;flex-shrink:0">
+     <div data-node="I471:19523;38012:290880" style="height:0.36rem;position:relative;flex-shrink:0;width:1.5rem">
+      <p data-node="I471:19523;38012:290653" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.18rem;left:0;font-style:normal;font-size:0.13rem;color:#3e403f;text-align:left;top:0;width:1.5rem">
+       快爆社区初夏福利放送参与活动即有机会快爆社...
+      </p>
+     </div>
+     <p data-node="I471:19523;38012:290794" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.14rem;font-style:normal;position:relative;flex-shrink:0;color:#a7a8a7;font-size:0.12rem;text-align:left;width:1.5rem">
+      来自 明日方舟
+     </p>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+<div data-layer="最近常玩" data-node="471:19524" id="frequent" style="position:absolute;height:3.08rem;left:0;top:0.43rem;width:3.6rem">
+ <div data-layer="te" data-node="471:19525" style="position:absolute;align-content:stretch;display:flex;gap:1.81rem;align-items:center;left:0.18rem;top:0">
+  <div data-node="471:19526" style="overflow-wrap:break-word;display:flex;flex-direction:column;font-family:SourceHan,sans-serif;font-weight:500;justify-content:center;line-height:0;font-style:normal;position:relative;flex-shrink:0;color:#131715;font-size:0.16rem;text-align:center;white-space:nowrap">
+   <p style="line-height:0.24rem">
+    最近常玩
+   </p>
+  </div>
+  <div data-layer="在首页显示" data-node="471:19527" style="align-content:stretch;display:flex;gap:0.04rem;align-items:center;position:relative;flex-shrink:0">
+   <div data-layer="post_img_pronav" data-node="471:19528" style="overflow:clip;position:relative;flex-shrink:0;width:0.14rem;height:0.14rem">
+    <div data-layer="icon_选择器" data-node="471:19529" style="position:absolute;left:0.0088rem;width:0.1225rem;height:0.1225rem;top:0.0088rem">
+     <img alt="" draggable="false" src="assets/89b29.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+    </div>
+   </div>
+   <div data-node="471:19530" style="overflow-wrap:break-word;display:flex;flex-direction:column;font-family:SourceHan,sans-serif;font-weight:400;justify-content:center;line-height:0;font-style:normal;position:relative;flex-shrink:0;color:#a7a8a7;font-size:0.12rem;text-align:center;white-space:nowrap">
+    <p style="line-height:0.14rem">
+     在首页显示
+    </p>
+   </div>
+  </div>
+ </div>
+ <div data-layer="列表" data-node="471:19531" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;align-items:flex-start;left:0;top:0.28rem">
+  <div data-layer="1" data-node="471:19532" style="align-content:stretch;display:flex;align-items:flex-start;justify-content:space-between;padding-inline:0.16rem;position:relative;flex-shrink:0;width:3.6rem">
+   <div data-layer="游戏竖版列表" data-node="471:19533" style="height:1.14rem;position:relative;flex-shrink:0;width:0.62rem">
+    <div data-layer="游戏竖版列表" data-node="471:19534" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;align-items:flex-start;left:0;padding-block:0.08rem;top:0">
+     <div data-layer="pic" data-node="471:19535" style="position:relative;flex-shrink:0;width:0.62rem;height:0.62rem">
+      <div data-node="471:19543" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/20cc7.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+     </div>
+     <div data-node="471:19544" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0;font-style:normal;position:relative;flex-shrink:0;color:#3e403f;font-size:0.12rem;text-align:center;width:0.64rem">
+      <p style="line-height:0.16rem;margin-bottom:0">
+       暗黑破坏神
+      </p>
+      <p style="line-height:0.16rem">
+       打开
+      </p>
+     </div>
+    </div>
+    <div data-layer="home_icon_minigame" data-node="1:1248" style="position:absolute;height:0.17rem;left:0.46rem;top:0.06rem;width:0.18rem">
+     <img alt="" draggable="false" src="assets/577a6.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+    </div>
+   </div>
+   <div data-layer="游戏竖版列表" data-node="471:19547" style="height:1.14rem;position:relative;flex-shrink:0;width:0.62rem">
+    <div data-layer="游戏竖版列表" data-node="471:19548" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;height:1.14rem;align-items:flex-start;left:0;padding-block:0.08rem;top:0">
+     <div data-layer="pic" data-node="471:19549" style="position:relative;flex-shrink:0;width:0.62rem;height:0.62rem">
+      <div data-node="471:19556" style="position:absolute;left:0.0033rem;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/7c719.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+     </div>
+     <p data-node="471:19558" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.18rem;font-style:normal;position:relative;flex-shrink:0;color:#3e403f;font-size:0.12rem;text-align:center;width:0.64rem">
+      王者荣耀
+     </p>
+    </div>
+    <div data-layer="home_icon_minigame" data-node="1:1248" style="position:absolute;height:0.17rem;left:0.4633rem;top:0.06rem;width:0.18rem">
+     <img alt="" draggable="false" src="assets/577a6.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+    </div>
+   </div>
+   <div data-layer="游戏竖版列表" data-node="471:19561" style="height:1.14rem;position:relative;flex-shrink:0;width:0.62rem">
+    <div data-layer="游戏竖版列表" data-node="471:19562" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;align-items:flex-start;left:0.0033rem;padding-block:0.08rem;top:0">
+     <div data-layer="pic" data-node="471:19563" style="position:relative;flex-shrink:0;width:0.62rem;height:0.62rem">
+      <div data-node="471:19564" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/9cbd5.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19565" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ad290.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19566" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/2ef7b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19567" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/06c04.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19568" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ac24b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19569" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/5e0ef.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+     </div>
+     <p data-node="471:19572" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.16rem;font-style:normal;position:relative;flex-shrink:0;color:#3e403f;font-size:0.12rem;text-align:center;width:0.64rem">
+      古今江湖(国风武侠)
+     </p>
+    </div>
+    <div data-layer="home_icon_cloudgame" data-node="471:19573" style="position:absolute;height:0.17rem;left:0.4634rem;top:0.06rem;width:0.18rem">
+     <div data-node="I471:19573;18280:81314" style="position:absolute;background-color:rgba(62,64,63,0.5);inset:0 0 16.67% 0;border-bottom-left-radius:0.06rem;border-top-left-radius:0.02rem;border-top-right-radius:0.06rem">
+     </div>
+     <div data-node="I471:19573;18280:81315" style="position:absolute;inset:83.33% 0 0 88.89%">
+      <img alt="" draggable="false" src="assets/cb9b9.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+     </div>
+     <p data-node="I471:19573;18280:81316" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:500;inset:0 22.22% 17.65% 22.22%;line-height:0.14rem;font-style:normal;font-size:0.1rem;color:white;text-align:left;white-space:nowrap">
+      云
+     </p>
+    </div>
+   </div>
+   <div data-layer="游戏竖版列表" data-node="471:19574" style="height:1.14rem;position:relative;flex-shrink:0;width:0.62rem">
+    <div data-layer="游戏竖版列表" data-node="471:19575" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;height:1.14rem;align-items:flex-start;left:0;padding-block:0.08rem;top:0">
+     <div data-layer="pic" data-node="471:19576" style="position:relative;flex-shrink:0;width:0.62rem;height:0.62rem">
+      <div data-node="471:19577" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/9cbd5.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19578" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ad290.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19579" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/2ef7b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19580" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/06c04.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19581" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ac24b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+     </div>
+     <p data-node="471:19585" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.18rem;font-style:normal;position:relative;flex-shrink:0;color:#3e403f;font-size:0.12rem;text-align:center;width:0.64rem">
+      大话西游
+     </p>
+    </div>
+   </div>
+  </div>
+  <div data-layer="2" data-node="471:19587" style="align-content:stretch;display:flex;align-items:flex-start;justify-content:space-between;padding-inline:0.16rem;position:relative;flex-shrink:0;width:3.6rem">
+   <div data-layer="游戏竖版列表" data-node="471:19588" style="height:1.14rem;position:relative;flex-shrink:0;width:0.62rem">
+    <div data-layer="游戏竖版列表" data-node="471:19589" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;align-items:flex-start;left:0;padding-block:0.08rem;top:0">
+     <div data-layer="pic" data-node="471:19590" style="position:relative;flex-shrink:0;width:0.62rem;height:0.62rem">
+      <div data-node="471:19591" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/9cbd5.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19592" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ad290.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19593" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/2ef7b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19594" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/06c04.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19595" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ac24b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19596" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/5e0ef.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19597" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/7c719.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19598" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/20cc7.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19599" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/315fd.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+     </div>
+     <div data-node="471:19600" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0;font-style:normal;position:relative;flex-shrink:0;color:#3e403f;font-size:0.12rem;text-align:center;width:0.64rem">
+      <p style="line-height:0.16rem;margin-bottom:0">
+       暗黑破坏神
+      </p>
+      <p style="line-height:0.16rem">
+       打开
+      </p>
+     </div>
+    </div>
+    <div data-layer="home_icon_cloudgame" data-node="471:19601" style="position:absolute;height:0.17rem;left:0.46rem;top:0.06rem;width:0.18rem">
+     <div data-node="I471:19601;18280:81314" style="position:absolute;background-color:rgba(62,64,63,0.5);inset:0 0 16.67% 0;border-bottom-left-radius:0.06rem;border-top-left-radius:0.02rem;border-top-right-radius:0.06rem">
+     </div>
+     <div data-node="I471:19601;18280:81315" style="position:absolute;inset:83.33% 0 0 88.89%">
+      <img alt="" draggable="false" src="assets/cb9b9.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+     </div>
+     <p data-node="I471:19601;18280:81316" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:500;inset:0 22.22% 17.65% 22.22%;line-height:0.14rem;font-style:normal;font-size:0.1rem;color:white;text-align:left;white-space:nowrap">
+      云
+     </p>
+    </div>
+   </div>
+   <div data-layer="游戏竖版列表" data-node="471:19602" style="height:1.14rem;position:relative;flex-shrink:0;width:0.62rem">
+    <div data-layer="游戏竖版列表" data-node="471:19603" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;height:1.14rem;align-items:flex-start;left:0;padding-block:0.08rem;top:0">
+     <div data-layer="pic" data-node="471:19604" style="position:relative;flex-shrink:0;width:0.62rem;height:0.62rem">
+      <div data-node="471:19605" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/9cbd5.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19606" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ad290.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19607" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/2ef7b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19608" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/06c04.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19609" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ac24b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19610" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/5e0ef.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19611" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/7c719.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19612" style="position:absolute;left:0.0033rem;border-radius:0.16rem;width:0.62334rem;height:0.62334rem;top:0">
+       <img alt="" draggable="false" src="assets/3d1e9.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+     </div>
+     <p data-node="471:19614" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.18rem;font-style:normal;position:relative;flex-shrink:0;color:#3e403f;font-size:0.12rem;text-align:center;width:0.64rem">
+      王者荣耀
+     </p>
+    </div>
+    <div data-layer="home_icon_cloudgame" data-node="471:19615" style="position:absolute;height:0.17rem;left:0.4633rem;top:0.06rem;width:0.18rem">
+     <div data-node="I471:19615;18280:81314" style="position:absolute;background-color:rgba(62,64,63,0.5);inset:0 0 16.67% 0;border-bottom-left-radius:0.06rem;border-top-left-radius:0.02rem;border-top-right-radius:0.06rem">
+     </div>
+     <div data-node="I471:19615;18280:81315" style="position:absolute;inset:83.33% 0 0 88.89%">
+      <img alt="" draggable="false" src="assets/cb9b9.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+     </div>
+     <p data-node="I471:19615;18280:81316" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:500;inset:0 22.22% 17.65% 22.22%;line-height:0.14rem;font-style:normal;font-size:0.1rem;color:white;text-align:left;white-space:nowrap">
+      快
+     </p>
+    </div>
+   </div>
+   <div data-layer="游戏竖版列表" data-node="471:19616" style="height:1.14rem;position:relative;flex-shrink:0;width:0.62rem">
+    <div data-layer="游戏竖版列表" data-node="471:19617" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;align-items:flex-start;left:0.0033rem;padding-block:0.08rem;top:0">
+     <div data-layer="pic" data-node="471:19618" style="position:relative;flex-shrink:0;width:0.62rem;height:0.62rem">
+      <div data-node="471:19619" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/9cbd5.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19620" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ad290.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19621" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/2ef7b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19622" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/06c04.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19623" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ac24b.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19624" style="position:absolute;left:0;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/5e0ef.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+      <div data-node="471:19625" style="position:absolute;left:0.0033rem;border-radius:0.16rem;width:0.62rem;height:0.62rem;top:0">
+       <img alt="" draggable="false" src="assets/ad290.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;border-radius:0.16rem;width:100%;height:100%"/>
+      </div>
+     </div>
+     <p data-node="471:19628" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.16rem;font-style:normal;position:relative;flex-shrink:0;color:#3e403f;font-size:0.12rem;text-align:center;width:0.64rem">
+      古今江湖(国风武侠)
+     </p>
+    </div>
+    <div data-layer="home_icon_cloudgame" data-node="471:19629" style="position:absolute;height:0.17rem;left:0.4634rem;top:0.06rem;width:0.18rem">
+     <div data-node="I471:19629;18280:81314" style="position:absolute;background-color:rgba(62,64,63,0.5);inset:0 0 16.67% 0;border-bottom-left-radius:0.06rem;border-top-left-radius:0.02rem;border-top-right-radius:0.06rem">
+     </div>
+     <div data-node="I471:19629;18280:81315" style="position:absolute;inset:83.33% 0 0 88.89%">
+      <img alt="" draggable="false" src="assets/cb9b9.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+     </div>
+     <p data-node="I471:19629;18280:81316" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:500;inset:0 22.22% 17.65% 22.22%;line-height:0.14rem;font-style:normal;font-size:0.1rem;color:white;text-align:left;white-space:nowrap">
+      云
+     </p>
+    </div>
+   </div>
+   <div data-layer="游戏竖版列表" data-node="471:19630" style="height:1.14rem;position:relative;flex-shrink:0;width:0.62rem">
+    <div data-layer="游戏竖版列表" data-node="471:19631" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;gap:0.04rem;height:1.14rem;align-items:flex-start;left:0;padding-block:0.08rem;top:0">
+     <div data-layer="pic" data-node="471:19632" style="position:relative;flex-shrink:0;width:0.62rem;height:0.62rem">
+      <div data-layer="更多" data-node="471:19633" style="position:absolute;left:50%;width:0.64rem;height:0.64rem;top:50%;translate:-50% -50%">
+       <img alt="" draggable="false" src="assets/43c8c.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div data-layer="更多" data-node="471:19641" style="position:absolute;background-color:#eefaf3;align-content:stretch;display:flex;height:0.4rem;align-items:center;justify-content:center;left:50%;padding-inline:0.16rem;border-radius:0.39rem;top:2.68rem;width:3.28rem;translate:-50% 0">
+  <div data-node="471:19642" style="height:0.19rem;position:relative;flex-shrink:0;width:1.25rem">
+   <div data-node="471:19643" style="position:absolute;height:0.19rem;left:0;top:0;width:0.22rem">
+    <img alt="" draggable="false" src="assets/e8913.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+   </div>
+   <p data-node="471:19652" style="overflow-wrap:break-word;position:absolute;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.17rem;left:0.27rem;font-style:normal;color:#23c268;font-size:0.14rem;text-align:left;top:0;white-space:nowrap">
+    进入快爆在线玩
+   </p>
+  </div>
+ </div>
+</div>
+<div data-node="471:19653" id="returnBar" style="position:absolute;background-color:#eefaf3;bottom:0;align-content:stretch;filter:drop-shadow(0rem -0.005rem 0rem #d3f3e1);display:flex;height:0.55rem;align-items:center;justify-content:center;left:50%;width:3.6rem;translate:-50% 0">
+ <div data-node="471:19654" style="align-content:stretch;display:flex;flex:1 0 0;align-items:center;justify-content:center;min-width:0.01rem;position:relative">
+  <div data-node="471:19655" style="align-content:stretch;display:flex;gap:0.03rem;align-items:center;position:relative;flex-shrink:0">
+   <div data-node="471:19656" style="position:relative;flex-shrink:0;width:0.12rem;height:0.12rem">
+    <img alt="" draggable="false" src="assets/6903a.svg" style="position:absolute;display:block;inset:0;max-width:none;width:100%;height:100%"/>
+   </div>
+   <p data-node="471:19660" style="overflow-wrap:break-word;font-family:SourceHan,sans-serif;font-weight:400;line-height:0.15rem;font-style:normal;position:relative;flex-shrink:0;color:#0aac3c;font-size:0.13rem;text-align:left;white-space:nowrap">
+    全屏上划返回快爆首页
+   </p>
+  </div>
+ </div>
+</div>
+</div></div>
+<p class="gesture-note">在首页向下拖动，继续下拉后松手进入二楼。上划返回。</p>
+<button id="open-panel" aria-controls="panel" aria-expanded="false">动效参数</button></section>
+<section id="panel" aria-label="安卓研发交付面板"><header class="titlebar"><div><p class="eyebrow">安卓研发交付</p><h1>首页下拉进二楼</h1></div><button id="close-panel">返回样机</button><a class="figma" target="_blank" rel="noopener" href="https://www.figma.com/design/B6DautKK4Ob5QdyhfCYzbD/?node-id=4822-8563">Figma 原稿 ↗</a></header>
+<section class="card"><div class="row"><h2>动效场景</h2><button id="reset">复位</button></div><div id="scenes" aria-label="选择转场"></div>
+<div class="controls"><button id="replay">↻ 重播此段</button><button id="sequence">播放全程</button><select id="rate" aria-label="播放倍率"><option value="1">1× 原速</option><option value="0.5">0.5× 慢放</option></select></div><p class="caption">手势映射（演示值） · 下拉 12dp 触发首段，累计 97dp 触发深拉，上划 32dp 返回。浅拉松手模拟刷新。</p><p id="run" role="status">等待操作</p></section>
+<section class="card"><p class="eyebrow" id="source"></p><h2 id="name"></h2><p id="trigger"></p><p class="caption" id="measured"></p>
+<div class="metrics"><div><small>时长</small><strong id="duration"></strong></div><div><small>触发延迟</small><strong id="delay"></strong></div><div><small>设计曲线</small><strong id="curve"></strong></div></div>
+<h3>变化元素</h3><div id="tracks"></div><p class="notes" id="accept"></p></section>
+<section class="card"><div class="row"><h2>实现代码</h2><button id="copy">复制</button></div><div class="tabs"><button data-code="web" aria-pressed="true">网页源码</button><button data-code="android" aria-pressed="false">Android View</button></div><p class="caption" id="filename"></p><pre tabindex="0"><code id="code"></code></pre></section>
+</section></main></body></html>

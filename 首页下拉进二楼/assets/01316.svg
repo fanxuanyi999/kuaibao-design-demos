@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="zaixianwan_ic">
+<path d="M0 12C0 5.37258 5.37258 0 12 0H44C50.6274 0 56 5.37258 56 12V44C56 50.6274 50.6274 56 44 56H12C5.37258 56 0 50.6274 0 44V12Z" fill="white"/>
+<mask id="stroke0_0_1589" fill="white">
+<path d="M0 12C0 5.37258 5.37258 0 12 0H44C50.6274 0 56 5.37258 56 12V44C56 50.6274 50.6274 56 44 56H12C5.37258 56 0 50.6274 0 44V12Z"/>
+</mask>
+<path d="M12 56H44C50.6274 56 56 50.6274 56 44V12C56 5.37258 50.6274 0 44 0H12C5.37258 0 0 5.37258 0 12V44C0 50.6274 5.37258 56 12 56Z" stroke="#EEEEEE" mask="url(#stroke0_0_1589)"/>
+</g>
+</svg>
