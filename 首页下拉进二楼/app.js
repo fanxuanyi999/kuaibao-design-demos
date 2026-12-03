@@ -12,8 +12,15 @@ const positions = [
   {feed:226, guide:166, invitation:148, nav:0, peek:0, floor:0, gradient:116},
   {feed:226, guide:166, invitation:148, nav:0, peek:0, floor:0, gradient:116},
 ];
-// 阈值使用原始手势距离。gain 和 resistance 控制超过阈值后的位移增益。
-const pull = { refresh: 12, guide: 72, enter: 110, gain: 0.66, resistance: 150, fadeDistance: 100, replayDistance: 350, settleMs: 300 };
+// 浅拉刷新按手势距离判定，进二楼按起拉阻尼折算后的有效距离判定。
+const pull = { refresh: 12, guide: 72, startGain: 0.85, enter: 110, feather: 56, gain: 0.66, resistance: 150, fadeDistance: 100, replayDistance: 350, settleMs: 300 };
+function effectivePull(raw) {
+  const guideRaw = pull.guide / pull.startGain;
+  return Math.min(raw, guideRaw) * pull.startGain + Math.max(0, raw - guideRaw);
+}
+function rawPull(effective) {
+  return Math.min(effective, pull.guide) / pull.startGain + Math.max(0, effective - pull.guide);
+}
 function previewPose(distance) {
   const extra = Math.max(0, distance - pull.enter);
   const travel = pull.resistance * Math.log1p(pull.gain * extra / pull.resistance);
@@ -22,15 +29,15 @@ function previewPose(distance) {
     peek: -Math.expm1(-travel / pull.fadeDistance)
   };
 }
-positions[5] = previewPose(pull.replayDistance);
+positions[5] = previewPose(effectivePull(pull.replayDistance));
 positions[6] = { ...positions[5], floor: 1 };
 const scenes = [
-  {name:"首次下拉", from:0,to:1,ms:200,delay:0,curve:"Ease Out",trigger:"拖动首页，内容下移 72dp，露出下拉引导。",targets:["feed","guide"],check:"首屏内容和引导同步移动，状态栏与底栏固定。"},
-  {name:"刷新提示", from:1,to:2,ms:0,delay:1,curve:"即时",trigger:"手动下拉到 72dp 时切换提示。",targets:["guide"],check:"提示切为「继续下拉进入二楼」，内容停在 Y = 201dp。"},
+  {name:"首次下拉", from:0,to:1,ms:200,delay:0,curve:"Ease Out",trigger:"起拉位移按手势的 85% 跟随，手指拉约 85dp 时内容下移 72dp。",targets:["feed","guide"],check:"首屏内容和引导同步移动，状态栏与底栏固定。"},
+  {name:"刷新提示", from:1,to:2,ms:0,delay:1,curve:"即时",trigger:"有效下拉到 72dp 时切换提示。",targets:["guide"],check:"提示切为「继续下拉进入二楼」，内容停在 Y = 201dp。"},
   {name:"继续下拉", from:2,to:3,ms:200,delay:0,curve:"Linear",trigger:"继续向下拖动，导航淡出，内容再下移 25dp。",targets:["feed","guide","nav"],check:"导航背景保留，栏目、搜索栏与角标淡出。"},
-  {name:"松手提示", from:3,to:4,ms:0,delay:1,curve:"即时",trigger:"手动下拉到 110dp 时，单行提示切为双行提示。",targets:["invitation"],check:"先出现「松手进入二楼」，此时负一屏刚开始显现。"},
-  {name:"展开预览", from:4,to:5,ms:800,delay:1,curve:"Linear",trigger:"超过 110dp 后继续拖，首页逐渐下移，负一屏从露出的区域渐显。停住保持，上推可收回。",targets:["peek","feed","invitation"],check:"超出阈值后的位移 = 150 × ln(1 + 0.66 × 超出距离 / 150)，单位 dp。阻尼参数为演示调校值；自动重播模拟下拉至 350dp。"},
-  {name:"进入二楼", from:5,to:6,ms:pull.settleMs,delay:0,curve:"Ease Out",trigger:"按住可往返拖动。松手时距离达到 110dp，才从当前预览进入二楼。",targets:["floor","home"],check:"展示最近常玩、最近访问的游戏、活动和帖子。松手后以 Ease Out 过渡 300ms。"},
+  {name:"松手提示", from:3,to:4,ms:0,delay:1,curve:"即时",trigger:"有效下拉到 110dp（手势约 123dp） 时，单行提示切为双行提示。",targets:["invitation"],check:"先出现「松手进入二楼」，此时负一屏刚开始显现。"},
+  {name:"展开预览", from:4,to:5,ms:800,delay:1,curve:"Linear",trigger:"有效下拉超过 110dp 后继续拖，首页逐渐下移，负一屏从露出的区域渐显。停住保持，上推可收回。",targets:["peek","feed","invitation"],check:"超出阈值后的位移 = 150 × ln(1 + 0.66 × 超出距离 / 150)，单位 dp。预览下缘在 56dp 内渐隐。阻尼与渐隐距离为演示调校值。自动重播模拟下拉至 350dp。"},
+  {name:"进入二楼", from:5,to:6,ms:pull.settleMs,delay:0,curve:"Ease Out",trigger:"按住可往返拖动。松手时有效下拉达到 110dp，才从当前预览进入二楼。",targets:["floor","home"],check:"展示最近常玩、最近访问的游戏、活动和帖子。松手后以 Ease Out 过渡 300ms。"},
   {name:"返回首页", from:6,to:0,ms:766.5628,delay:0,curve:"Gentle",trigger:"原型为点击返回，画面提示全屏上划；样机支持两种操作。",targets:["floor","home"],check:"回到首页初始位置，下拉可再次触发。Gentle 的物理系数未返回，演示使用近似曲线。"}
 ];
 const targetInfo = {
@@ -71,10 +78,14 @@ function applyPose(p, stage) {
   const floor = $("floor");
   const settle = alpha(p.floor);
   const opacity = alpha(p.peek) + (1 - alpha(p.peek)) * settle;
-  // 提示文案在揭示区域下方。松手后裁切边缘从当前高度移动至屏幕底部。
+  // 渐隐作用于整个预览层，包括底色与图标。松手后将渐隐带推至屏幕底部。
   const closed = 1 - settle;
   const edge = Math.max(0, p.feed - 78);
-  floor.style.clipPath = `inset(0 0 max(0px, calc(${closed * 100}% - ${dp(closed * edge)})) 0)`;
+  const stopAt = y => `calc(${settle * 100}% + ${dp(closed * y)})`;
+  const mask = settle === 1 ? "none" :
+    `linear-gradient(to bottom, black ${stopAt(Math.max(0, edge - pull.feather))}, transparent ${stopAt(edge)})`;
+  floor.style.webkitMaskImage = mask;
+  floor.style.maskImage = mask;
   floor.style.opacity = opacity;
   floor.hidden = opacity <= 0;
   floor.inert = settle < 1;
@@ -92,7 +103,7 @@ function animateTo(scene, token, rate = Number($("rate").value)) {
       const t=duration?Math.min(1,(now-start)/duration):1;
       const progress=t===1?1:sample(scene.curve,t);
       if (scene.from === 4 && scene.to === 5) {
-        pose = previewPose(pull.enter + (pull.replayDistance - pull.enter) * progress);
+        pose = previewPose(pull.enter + (effectivePull(pull.replayDistance) - pull.enter) * progress);
       } else {
         for(const key of Object.keys(end)) pose[key]=origin[key]+(end[key]-origin[key])*progress;
       }
@@ -120,7 +131,7 @@ function showScene(index) {
   const dragging = index < 6;
   $("duration").textContent = dragging ? (index === 5 ? pull.settleMs+"ms" : [1,3].includes(index) ? "即时" : "随拖动") : Number(s.ms.toFixed(2))+" ms";
   $("delay").textContent = (dragging ? 0 : s.delay) + " ms";
-  $("curve").textContent = dragging ? (index === 5 ? "Ease Out" : [1,3].includes(index) ? "即时" : index === 4 ? "递增阻尼" : "距离线性") : s.curve;
+  $("curve").textContent = dragging ? (index === 5 ? "Ease Out" : [1,3].includes(index) ? "即时" : index === 4 ? "递增阻尼" : index === 0 ? "跟手 × 0.85" : "距离线性") : s.curve;
   if (index === 5) $("source").textContent += " · 原稿 Quick / 744.26ms · 验收调整为松手触发";
   else if (dragging) $("source").textContent += " · 原稿 " + s.curve + " / " + Number(s.ms.toFixed(2)) + "ms";
   $("accept").textContent=s.check;
@@ -162,8 +173,8 @@ async function replay(index,full=false) {
 function progressBetween(distance, from, to) {
   return Math.max(0, Math.min(1, (distance - from) / (to - from)));
 }
-function drawPull(distance) {
-  const d = Math.max(0, distance);
+function drawPull(rawDistance) {
+  const d = effectivePull(rawDistance);
   let from, to, progress, stage;
   if (d < pull.guide) {
     from = 0; to = 1; stage = 0;
@@ -191,17 +202,18 @@ function beginGesture(e) {
   if (pose.peek > 0) startDistance = pull.enter + pull.resistance / pull.gain * Math.expm1((pose.feed - positions[4].feed) / pull.resistance);
   else if (pose.nav < 1) startDistance = pull.guide + (1 - pose.nav) * (pull.enter - pull.guide);
   const token = stop();
-  gesture = { token, id:e.pointerId, startY:e.clientY, startDistance, distance:startDistance, inFloor };
+  gesture = { token, id:e.pointerId, startY:e.clientY, startRaw:rawPull(startDistance), raw:rawPull(startDistance), distance:startDistance, inFloor };
   device.setPointerCapture(e.pointerId);
 }
 function updateGesture(e) {
   const g = gesture;
   if (!g || e.pointerId !== g.id || g.inFloor) return;
   const dy = (e.clientY - g.startY) * 360 / device.getBoundingClientRect().width;
-  const part = drawPull(g.startDistance + dy);
+  g.raw = Math.max(0, g.startRaw + dy);
+  const part = drawPull(g.raw);
   g.distance = part.distance;
   if (selected !== part.segment) showScene(part.segment);
-  $("run").textContent = "跟手拖动 · " + Math.round(g.distance) + "dp";
+  $("run").textContent = "手势 " + Math.round(g.raw) + "dp · 有效下拉 " + Math.round(g.distance) + "dp";
   $("measured").textContent = (part.segment === 4 ? "负一屏可见度 " : "当前段进度 ") + Math.round(part.progress * 100) + "%";
 }
 async function settleRelease(g) {
@@ -212,12 +224,12 @@ async function settleRelease(g) {
     const finished = await animateTo(scenes[5], g.token, 1);
     if (finished) {
       $("run").textContent = "已到达 · 二楼";
-      $("measured").textContent = "松手 " + Math.round(g.distance) + "dp · 收尾配置 " +
+      $("measured").textContent = "松手有效下拉 " + Math.round(g.distance) + "dp · 收尾配置 " +
         (reducedMotion.matches ? 0 : Math.round(ms)) + "ms";
     }
     return;
   }
-  const refresh = g.distance >= pull.refresh;
+  const refresh = g.raw >= pull.refresh;
   if (refresh) {
     $("run").textContent = "正在刷新 · 本地模拟";
     $("guide").querySelector("p").textContent = "正在刷新";
@@ -280,7 +292,12 @@ var revision = 0
 fun progress(d: Float, a: Float, b: Float) = ((d-a)/(b-a)).coerceIn(0f,1f)
 fun lerp(a: Float, b: Float, t: Float) = a + (b-a)*t
 
-fun draw(d: Float, settle: Float = 0f) {
+fun effectivePull(raw: Float): Float {
+    val guideRaw = ${pull.guide}f / ${pull.startGain}f
+    return minOf(raw, guideRaw)*${pull.startGain}f + (raw-guideRaw).coerceAtLeast(0f)
+}
+fun draw(raw: Float, settle: Float = 0f) {
+    val d = effectivePull(raw)
     val header = progress(d, 0f, 72f)
     val navFade = progress(d, 72f, ${pull.enter}f)
     val extra = (d - ${pull.enter}f).coerceAtLeast(0f)
@@ -295,8 +312,10 @@ fun draw(d: Float, settle: Float = 0f) {
     invitation.visibility = if (d >= ${pull.enter}f) View.VISIBLE else View.INVISIBLE
     guideLabel.text = if (d < 72f) "游戏爱好者都在快爆" else "继续下拉进入二楼"
     listOf(titleBar, searchBar, newBadge).forEach { it.alpha = 1f-navFade }
-    val edge = (feed.y - 78f*unit).coerceIn(0f, floor.height.toFloat())
-    floor.clipBounds = Rect(0, 0, floor.width, lerp(edge, floor.height.toFloat(), settle).roundToInt())
+    val edge = (feed.y - 78f*unit).coerceAtLeast(0f)
+    val bottom = floor.height.toFloat()
+    floor.setFade(lerp((edge-${pull.feather}f*unit).coerceAtLeast(0f), bottom, settle),
+                  lerp(edge, bottom, settle))
     floor.visibility = if (page > 0f) View.VISIBLE else View.INVISIBLE
     home.visibility = if (settle < 1f) View.VISIBLE else View.INVISIBLE
     floor.alpha = page
@@ -326,7 +345,7 @@ container.setOnTouchListener { _, e ->
             if (e.actionMasked != MotionEvent.ACTION_MOVE) {
                 pointer = -1
                 val release = distance
-                val enter = release >= ${pull.enter}f
+                val enter = effectivePull(release) >= ${pull.enter}f
                 val run = revision
                 if (!enter && release >= 12f) guideLabel.text = "正在刷新"
                 container.postDelayed({
@@ -352,6 +371,28 @@ container.setOnTouchListener { _, e ->
         MotionEvent.ACTION_CANCEL -> { pointer = -1; resetHome() }
     }
     true
+}
+
+// floor 使用此容器。覆盖 draw，以便背景与子 View 共用同一渐隐带。
+class PreviewFloor(context: Context, attrs: AttributeSet?) : FrameLayout(context, attrs) {
+    private val mask = Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN) }
+    private var lastTop = -1f
+    private var lastEnd = -1f
+    fun setFade(top: Float, end: Float) {
+        if (top == lastTop && end == lastEnd) return
+        lastTop = top
+        lastEnd = end
+        mask.shader = if (end <= top) null else LinearGradient(
+            0f, top, 0f, end, Color.BLACK, Color.TRANSPARENT, Shader.TileMode.CLAMP)
+        invalidate()
+    }
+    override fun draw(canvas: Canvas) {
+        if (mask.shader == null) { super.draw(canvas); return }
+        val layer = canvas.saveLayer(0f, 0f, width.toFloat(), height.toFloat(), null)
+        super.draw(canvas)
+        canvas.drawRect(0f, 0f, width.toFloat(), height.toFloat(), mask)
+        canvas.restoreToCount(layer)
+    }
 }`;
 }
 function androidSnippet(s) {
@@ -381,7 +422,7 @@ function renderCode(){
     "// 原稿起止坐标（dp）与透明度",
     JSON.stringify(positions[s.from]),JSON.stringify(positions[s.to]),
     "// 自动重播场景配置",play.toString(),animateTo.toString(),sample.toString(),applyPose.toString(),
-    "// 手势触发与自动衔接",JSON.stringify(pull),previewPose.toString(),progressBetween.toString(),drawPull.toString(),beginGesture.toString(),updateGesture.toString(),finishGesture.toString(),settleRelease.toString()
+    "// 手势触发与自动衔接",JSON.stringify(pull),effectivePull.toString(),rawPull.toString(),previewPose.toString(),progressBetween.toString(),drawPull.toString(),beginGesture.toString(),updateGesture.toString(),finishGesture.toString(),settleRelease.toString()
   ].join("\n\n");
 }
 document.querySelectorAll("[data-code]").forEach(b=>b.onclick=()=>{
