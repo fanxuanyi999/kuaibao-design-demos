@@ -17,6 +17,7 @@ button:hover,.figma:hover{background:#edf4ec}button:disabled{opacity:.5}
 #home{background:#459296}
 #gradient{position:absolute;inset:1.16rem 0 0;background:linear-gradient(to bottom,#459296,#f2f3f5 2.82rem)}
 #floor{background:transparent}
+#feed,#invitation{transform:translateY(var(--departure,0px))}
 #nav{z-index:1}#feed{z-index:3}#guide,#invitation{z-index:2;pointer-events:none}#guide{z-index:0}#status,#tabbar{z-index:4}#returnBar{cursor:pointer}
 [data-lit]{outline:2px dashed #e89c28;outline-offset:-2px}
 #panel{min-width:0}.titlebar{margin:4px 0 22px}h1,h2,h3,p{margin:0}h1{font-size:29px;line-height:1.4;letter-spacing:-.04em}h2{font-size:17px}h3{font-size:13px;margin:14px 0 6px}.eyebrow{font-size:12px;font-weight:600;color:#357151;letter-spacing:.06em;margin-bottom:4px}

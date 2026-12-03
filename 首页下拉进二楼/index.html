@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#459296"><title>首页下拉进二楼 · 安卓动效交付</title><link rel="stylesheet" href="./styles.css?v=shared-backdrop-1"><script defer src="./app.js?v=shared-backdrop-1"></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#459296"><title>首页下拉进二楼 · 安卓动效交付</title><link rel="stylesheet" href="./styles.css?v=page-travel-1"><script defer src="./app.js?v=page-travel-1"></script></head>
 <body><main class="workspace">
 <section class="preview" aria-label="可操作样机"><div class="preview-heading"><strong>交互预览</strong><span id="dimensions"></span></div>
 <div id="device" aria-label="快爆首页，下拉刷新，继续下拉进入二楼" tabindex="0"><div id="home" class="screen"><div data-layer="Bg_gradual" data-node="471:19145" id="gradient">
@@ -1230,7 +1230,7 @@
 <button id="open-panel" aria-controls="panel" aria-expanded="false">动效参数</button></section>
 <section id="panel" aria-label="安卓研发交付面板"><header class="titlebar"><div><p class="eyebrow">安卓研发交付</p><h1>首页下拉进二楼</h1></div><button id="close-panel">返回样机</button><a class="figma" target="_blank" rel="noopener" href="https://www.figma.com/design/B6DautKK4Ob5QdyhfCYzbD/?node-id=4822-8563">Figma 原稿 ↗</a></header>
 <section class="card"><div class="row"><h2>动效场景</h2><button id="reset">复位</button></div><div id="scenes" aria-label="选择转场"></div>
-<div class="controls"><button id="replay">↻ 重播此段</button><button id="sequence">播放全程</button><select id="rate" aria-label="播放倍率"><option value="1">1× 原速</option><option value="0.5">0.5× 慢放</option></select></div><p class="caption">起拉时手指移动 10dp，内容跟随 8.5dp。手指拉约 123dp 时达到 110dp 有效阈值。继续下拉可渐显负一屏，按住可拉回，松手仍达阈值时以 300ms 进入。</p><p id="run" role="status">等待操作</p></section>
+<div class="controls"><button id="replay">↻ 重播此段</button><button id="sequence">播放全程</button><select id="rate" aria-label="播放倍率"><option value="1">1× 原速</option><option value="0.5">0.5× 慢放</option></select></div><p class="caption">起拉时手指移动 10dp，内容跟随 8.5dp。手指拉约 123dp 时达到 110dp 有效阈值。继续下拉可渐显负一屏，按住可拉回，松手仍达阈值时首页下移淡出。上划返回时，两页在 300ms 内上推到位。</p><p id="run" role="status">等待操作</p></section>
 <section class="card"><p class="eyebrow" id="source"></p><h2 id="name"></h2><p id="trigger"></p><p class="caption" id="measured"></p>
 <div class="metrics"><div><small>时长</small><strong id="duration"></strong></div><div><small>触发延迟</small><strong id="delay"></strong></div><div><small>设计曲线</small><strong id="curve"></strong></div></div>
 <h3>变化元素</h3><div id="tracks"></div><p class="notes" id="accept"></p></section>

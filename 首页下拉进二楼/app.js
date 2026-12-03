@@ -37,8 +37,8 @@ const scenes = [
   {name:"继续下拉", from:2,to:3,ms:200,delay:0,curve:"Linear",trigger:"继续向下拖动，导航淡出，内容再下移 25dp。",targets:["feed","guide","nav"],check:"导航背景保留，栏目、搜索栏与角标淡出。"},
   {name:"松手提示", from:3,to:4,ms:0,delay:1,curve:"即时",trigger:"有效下拉到 110dp（手势约 123dp） 时，单行提示切为双行提示。",targets:["invitation"],check:"先出现「松手进入二楼」，此时负一屏刚开始显现。"},
   {name:"展开预览", from:4,to:5,ms:800,delay:1,curve:"Linear",trigger:"有效下拉超过 110dp 后继续拖，首页逐渐下移，负一屏从露出的区域渐显。停住保持，上推可收回。",targets:["peek","feed","invitation","gradient"],check:"超出阈值后的位移 = 150 × ln(1 + 0.66 × 超出距离 / 150)，单位 dp。预览图标与文字在下缘 56dp 内渐隐。预览和提示共用一层青色渐变，渐变起点与提示同步下移。阻尼与渐隐距离为演示调校值。自动重播模拟下拉至 350dp。"},
-  {name:"进入二楼", from:5,to:6,ms:pull.settleMs,delay:0,curve:"Ease Out",trigger:"按住可往返拖动。松手时有效下拉达到 110dp，才从当前预览进入二楼。",targets:["floor","home"],check:"展示最近常玩、最近访问的游戏、活动和帖子。松手后以 Ease Out 过渡 300ms。"},
-  {name:"返回首页", from:6,to:0,ms:766.5628,delay:0,curve:"Gentle",trigger:"原型为点击返回，画面提示全屏上划；样机支持两种操作。",targets:["floor","home"],check:"回到首页初始位置，下拉可再次触发。Gentle 的物理系数未返回，演示使用近似曲线。"}
+  {name:"进入二楼", from:5,to:6,ms:pull.settleMs,delay:0,curve:"Ease Out",trigger:"按住可往返拖动。松手时有效下拉达到 110dp，才从当前预览进入二楼。",targets:["floor","home"],check:"从松手位置继续下移首页内容，同时将首页透明度降到 0。二楼在原位显现，300ms 到位。"},
+  {name:"返回首页", from:6,to:0,ms:pull.settleMs,delay:0,curve:"Ease Out",trigger:"原型为点击返回，画面提示全屏上划；样机支持两种操作。",targets:["floor","home"],check:"两页同步上推一屏，首页从下方接入。300ms 直接吸附到初始位置，可立即再次下拉。"}
 ];
 const targetInfo = {
   feed:["首页内容","feed","dp"],guide:["单行引导","guide","dp"],invitation:["双行引导","invitation","dp"],
@@ -60,11 +60,9 @@ function sample(curve,t) {
     const u=(lo+hi)/2;
     return u*u*(3-2*u);
   }
-  if(curve==="Quick") return 1-Math.exp(-8*t)*Math.cos(10*t);
-  if(curve==="Gentle") return 1-(1+7*t)*Math.exp(-7*t);
   return t;
 }
-function applyPose(p, stage) {
+function applyPose(p, stage, returning = false) {
   const dp = value => value/100+"rem";
   const alpha = value => Math.min(1, Math.max(0,value));
   $("feed").style.top=dp(p.feed);
@@ -77,23 +75,33 @@ function applyPose(p, stage) {
   for(const child of $("nav").children) child.style.opacity=alpha(p.nav);
   const floor = $("floor");
   const settle = alpha(p.floor);
-  const opacity = alpha(p.peek) + (1 - alpha(p.peek)) * settle;
+  const home = $("home");
+  const opacity = returning ? 1 : alpha(p.peek) + (1 - alpha(p.peek)) * settle;
   // 渐隐只作用于透明的二楼内容层。图标下方和提示文字背后透出同一张首页渐变。
   const closed = 1 - settle;
   const edge = Math.max(0, p.feed - 78);
-  const stopAt = y => `calc(${settle * 100}% + ${dp(closed * y)})`;
-  const mask = settle === 1 ? "none" :
-    `linear-gradient(to bottom, black ${stopAt(Math.max(0, edge - pull.feather))}, transparent ${stopAt(edge)})`;
+  // 松手时保留预览边缘的位置，整片补足透明度，避免遮罩扫过卡片。
+  const mask = returning || settle === 1 ? "none" :
+    `linear-gradient(to bottom, black ${dp(Math.max(0, edge - pull.feather))}, rgba(0,0,0,${settle}) ${dp(edge)})`;
   floor.style.webkitMaskImage = mask;
   floor.style.maskImage = mask;
   floor.style.opacity = opacity;
   floor.hidden = opacity <= 0;
   floor.inert = settle < 1;
-  $("home").style.opacity = closed;
-  $("home").hidden = settle >= 1;
+  // 首页底色原位淡出，卡片和提示从松手点继续向屏幕底部移动。
+  const departure = !returning && settle > 0
+    ? settle * Math.max(0, device.clientHeight - p.invitation * device.clientWidth / 360) : 0;
+  home.style.setProperty("--departure", departure + "px");
+  $("tabbar").style.transform = !returning && settle > 0 ? `translateY(${settle * 100}%)` : "";
+  home.style.opacity = returning ? 1 : closed;
+  home.hidden = !returning && settle >= 1;
+  home.style.transform = returning ? `translateY(${settle * 100}%)` : "";
+  floor.style.transform = returning ? `translateY(${-closed * 100}%)` : "";
+  floor.style.backgroundColor = returning ? "white" : "";
 }
 function animateTo(scene, token, rate = Number($("rate").value)) {
-  const origin={...pose};
+  const returning = scene.from === 6 && scene.to === 0;
+  const origin = returning ? {...positions[0], floor:1} : {...pose};
   const end=scene.to===6 ? {...origin, floor:1} : positions[scene.to];
   const duration=reducedMotion.matches?0:scene.ms/rate;
   const start=performance.now();
@@ -107,7 +115,7 @@ function animateTo(scene, token, rate = Number($("rate").value)) {
       } else {
         for(const key of Object.keys(end)) pose[key]=origin[key]+(end[key]-origin[key])*progress;
       }
-      applyPose(pose,scene.ms===0||t===1?scene.to:scene.from);
+      applyPose(pose, returning ? 0 : scene.ms===0||t===1?scene.to:scene.from, returning && t < 1);
       if(t<1) requestAnimationFrame(frame);
       else {current=scene.to;resolve(true);}
     }
@@ -133,6 +141,7 @@ function showScene(index) {
   $("delay").textContent = (dragging ? 0 : s.delay) + " ms";
   $("curve").textContent = dragging ? (index === 5 ? "Ease Out" : [1,3].includes(index) ? "即时" : index === 4 ? "递增阻尼" : index === 0 ? "跟手 × 0.85" : "距离线性") : s.curve;
   if (index === 5) $("source").textContent += " · 原稿 Quick / 744.26ms · 验收调整为松手触发";
+  else if (index === 6) $("source").textContent += " · 原稿 Gentle / 766.56ms · 验收调整为上推 300ms";
   else if (dragging) $("source").textContent += " · 原稿 " + s.curve + " / " + Number(s.ms.toFixed(2)) + "ms";
   $("accept").textContent=s.check;
   document.querySelectorAll("#scenes button").forEach((b,i)=>b.setAttribute("aria-pressed",String(i===index)));
@@ -141,7 +150,9 @@ function showScene(index) {
     let a=positions[s.from][key],z=positions[s.to][key];
     if(key==="home"){a=1-positions[s.from].floor;z=1-positions[s.to].floor;}
     let detail=a===z?"切换文案":a+" → "+z+unit;
-    if (key === "peek") detail = "随下拉渐显";
+    if (index === 6) detail = key === "floor" ? "上推至屏外" : "从下方上推到位";
+    else if (index === 5 && key === "home") detail = "内容下移，整页渐隐";
+    else if (key === "peek") detail = "随下拉渐显";
     else if (index === 4) detail = "按阻尼位移下移";
     b.textContent=label+" · "+detail;
     b.onclick=()=>{clearTarget();activeTarget=id;$(id).setAttribute("data-lit","");};
@@ -149,7 +160,7 @@ function showScene(index) {
   }));
   renderCode();
 }
-async function play(index,token) {
+async function play(index,token,rate = Number($("rate").value)) {
   if(token!==revision)return false;
   const s=scenes[index];
   showScene(index);
@@ -157,10 +168,10 @@ async function play(index,token) {
   if(s.delay && !reducedMotion.matches) await new Promise(r=>setTimeout(r,s.delay/Number($("rate").value)));
   if(token!==revision)return false;
   const started=performance.now();
-  const ok=await animateTo(s,token);
+  const ok=await animateTo(s,token,rate);
   if(ok){
     $("run").textContent="已到达 · "+labels[current];
-    $("measured").textContent="自动重播 · "+Math.round(performance.now()-started)+"ms（动画至终态，未含触发延迟） · "+(reducedMotion.matches?"系统减弱动效":$("rate").value+"×");
+    $("measured").textContent="本次播放 · "+Math.round(performance.now()-started)+"ms（动画至终态，未含触发延迟） · "+(reducedMotion.matches?"系统减弱动效":rate+"×");
   }
   return ok;
 }
@@ -249,7 +260,7 @@ function finishGesture(e) {
   gesture = null;
   if (g.inFloor) {
     const dy = (e.clientY - g.startY) * 360 / device.clientWidth;
-    if (dy <= -32 || Math.abs(dy) < 8) void replay(6);
+    if (dy <= -32 || Math.abs(dy) < 8) void play(6,g.token,1);
     return;
   }
   void settleRelease(g);
@@ -281,7 +292,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.class
 new ResizeObserver(()=>{$("dimensions").textContent=device.clientWidth+" × "+device.clientHeight+" px";}).observe(device);
 function androidDragSnippet() {
   return `// Android View · 首页手势。view 已绑定；容器宽度对应设计稿 360dp。
-// 二楼接管触摸后，由其返回操作调用 resetHome()。
+// 二楼接管触摸后，上划或点击返回时执行「返回首页」场景。
 val unit = container.width / 360f
 // gradient 是 home 内铺满父布局的背景 View，位于业务内容下方。
 val teal = Color.rgb(69,146,150)
@@ -325,9 +336,11 @@ fun draw(raw: Float, settle: Float = 0f) {
     guideLabel.text = if (d < 72f) "游戏爱好者都在快爆" else "继续下拉进入二楼"
     listOf(titleBar, searchBar, newBadge).forEach { it.alpha = 1f-navFade }
     val edge = (feed.y - 78f*unit).coerceAtLeast(0f)
-    val bottom = floor.height.toFloat()
-    floor.setFade(lerp((edge-${pull.feather}f*unit).coerceAtLeast(0f), bottom, settle),
-                  lerp(edge, bottom, settle))
+    val departure = settle * (container.height-invitation.y).coerceAtLeast(0f)
+    floor.setFade((edge-${pull.feather}f*unit).coerceAtLeast(0f), edge, settle)
+    feed.y += departure
+    invitation.y += departure
+    tabbar.translationY = settle * tabbar.height
     floor.visibility = if (page > 0f) View.VISIBLE else View.INVISIBLE
     home.visibility = if (settle < 1f) View.VISIBLE else View.INVISIBLE
     floor.alpha = page
@@ -390,12 +403,14 @@ class PreviewFloor(context: Context, attrs: AttributeSet?) : FrameLayout(context
     private val mask = Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN) }
     private var lastTop = -1f
     private var lastEnd = -1f
-    fun setFade(top: Float, end: Float) {
-        if (top == lastTop && end == lastEnd) return
+    private var lastReveal = -1f
+    fun setFade(top: Float, end: Float, reveal: Float) {
+        if (top == lastTop && end == lastEnd && reveal == lastReveal) return
+        lastReveal = reveal
         lastTop = top
         lastEnd = end
-        mask.shader = if (end <= top) null else LinearGradient(
-            0f, top, 0f, end, Color.BLACK, Color.TRANSPARENT, Shader.TileMode.CLAMP)
+        mask.shader = if (reveal >= 1f || end <= top) null else LinearGradient(
+            0f, top, 0f, end, Color.BLACK, Color.argb((255 * reveal).roundToInt(),0,0,0), Shader.TileMode.CLAMP)
         invalidate()
     }
     override fun draw(canvas: Canvas) {
@@ -410,17 +425,28 @@ class PreviewFloor(context: Context, attrs: AttributeSet?) : FrameLayout(context
 function androidSnippet(s) {
   if (s.from < 6) return androidDragSnippet();
   return `// Android View · 从二楼上划或点返回，复用手势参考代码里的 draw()。
-val origin = distance
-home.visibility = View.VISIBLE
-ValueAnimator.ofFloat(1f, 0f).apply {
+revision++
+animator?.cancel()
+distance = 0f
+draw(0f)
+home.translationY = container.height.toFloat()
+floor.setFade(0f, 0f, 1f)
+floor.setBackgroundColor(Color.WHITE)
+floor.alpha = 1f
+floor.visibility = View.VISIBLE
+animator = ValueAnimator.ofFloat(0f, 1f).apply {
     duration = ${Math.round(s.ms)}L
-    interpolator = TimeInterpolator { t ->
-        if (t >= 1f) 1f else (1.0 - (1.0 + 7.0*t) * kotlin.math.exp(-7.0*t)).toFloat()
-    }
+    interpolator = PathInterpolator(0f, 0f, 0.58f, 1f)
     addUpdateListener {
-        val remaining = it.animatedValue as Float
-        distance = origin * remaining
-        draw(distance, remaining)
+        val t = it.animatedValue as Float
+        val height = container.height.toFloat()
+        floor.translationY = -height*t
+        home.translationY = height*(1f-t)
+        if (t == 1f) {
+            floor.translationY = 0f
+            floor.setBackgroundColor(Color.TRANSPARENT)
+            draw(0f)
+        }
     }
     start()
 }`;
