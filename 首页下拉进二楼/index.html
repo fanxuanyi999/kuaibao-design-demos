@@ -1,11 +1,8 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#459296"><title>首页下拉进二楼 · 安卓动效交付</title><link rel="stylesheet" href="./styles.css"><script defer src="./app.js?v=release-110-300"></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#459296"><title>首页下拉进二楼 · 安卓动效交付</title><link rel="stylesheet" href="./styles.css?v=damped-pull-1"><script defer src="./app.js?v=damped-pull-1"></script></head>
 <body><main class="workspace">
 <section class="preview" aria-label="可操作样机"><div class="preview-heading"><strong>交互预览</strong><span id="dimensions"></span></div>
 <div id="device" aria-label="快爆首页，下拉刷新，继续下拉进入二楼" tabindex="0"><div id="home" class="screen"><div data-layer="Bg_gradual" data-node="471:19145" id="gradient" style="position:absolute;height:2.82rem;left:0;top:1.16rem;width:3.6rem;background-image:linear-gradient(to bottom,#459296,rgba(69,146,150,0))">
-</div>
-<div data-layer="image 505" data-node="471:19403" id="peek" style="position:absolute;height:2.55985rem;left:50%;top:0.39rem;width:3rem;translate:-50% 0">
- <img alt="" draggable="false" src="assets/fc37c.webp" style="position:absolute;inset:0;max-width:none;object-fit:cover;pointer-events:none;width:100%;height:100%"/>
 </div>
 <div data-layer="下拉引导" data-node="471:19146" id="guide" style="position:absolute;align-content:stretch;display:flex;flex-direction:column;height:0.6rem;align-items:center;justify-content:center;left:50%;top:0.66rem;width:3.6rem;translate:-50% 0">
  <div data-node="471:19147" style="align-content:stretch;display:flex;align-items:center;justify-content:center;position:relative;flex-shrink:0">
@@ -1233,7 +1230,7 @@
 <button id="open-panel" aria-controls="panel" aria-expanded="false">动效参数</button></section>
 <section id="panel" aria-label="安卓研发交付面板"><header class="titlebar"><div><p class="eyebrow">安卓研发交付</p><h1>首页下拉进二楼</h1></div><button id="close-panel">返回样机</button><a class="figma" target="_blank" rel="noopener" href="https://www.figma.com/design/B6DautKK4Ob5QdyhfCYzbD/?node-id=4822-8563">Figma 原稿 ↗</a></header>
 <section class="card"><div class="row"><h2>动效场景</h2><button id="reset">复位</button></div><div id="scenes" aria-label="选择转场"></div>
-<div class="controls"><button id="replay">↻ 重播此段</button><button id="sequence">播放全程</button><select id="rate" aria-label="播放倍率"><option value="1">1× 原速</option><option value="0.5">0.5× 慢放</option></select></div><p class="caption">下拉 110–200dp 展开预览。按住可随时回拉，松手时达到 110dp，以 300ms 进入二楼。</p><p id="run" role="status">等待操作</p></section>
+<div class="controls"><button id="replay">↻ 重播此段</button><button id="sequence">播放全程</button><select id="rate" aria-label="播放倍率"><option value="1">1× 原速</option><option value="0.5">0.5× 慢放</option></select></div><p class="caption">下拉超过 110dp，首页随手势逐渐让出负一屏，越往下拉阻尼越大。按住可回拉，松手时达到 110dp 即以 300ms 进入。</p><p id="run" role="status">等待操作</p></section>
 <section class="card"><p class="eyebrow" id="source"></p><h2 id="name"></h2><p id="trigger"></p><p class="caption" id="measured"></p>
 <div class="metrics"><div><small>时长</small><strong id="duration"></strong></div><div><small>触发延迟</small><strong id="delay"></strong></div><div><small>设计曲线</small><strong id="curve"></strong></div></div>
 <h3>变化元素</h3><div id="tracks"></div><p class="notes" id="accept"></p></section>
