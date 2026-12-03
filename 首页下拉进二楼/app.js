@@ -26,7 +26,7 @@ function previewPose(distance) {
   const travel = pull.resistance * Math.log1p(pull.gain * extra / pull.resistance);
   return {
     ...positions[4], feed: positions[4].feed + travel, invitation: positions[4].invitation + travel,
-    peek: -Math.expm1(-travel / pull.fadeDistance)
+    gradient: positions[4].gradient + travel, peek: -Math.expm1(-travel / pull.fadeDistance)
   };
 }
 positions[5] = previewPose(effectivePull(pull.replayDistance));
@@ -36,7 +36,7 @@ const scenes = [
   {name:"刷新提示", from:1,to:2,ms:0,delay:1,curve:"即时",trigger:"有效下拉到 72dp 时切换提示。",targets:["guide"],check:"提示切为「继续下拉进入二楼」，内容停在 Y = 201dp。"},
   {name:"继续下拉", from:2,to:3,ms:200,delay:0,curve:"Linear",trigger:"继续向下拖动，导航淡出，内容再下移 25dp。",targets:["feed","guide","nav"],check:"导航背景保留，栏目、搜索栏与角标淡出。"},
   {name:"松手提示", from:3,to:4,ms:0,delay:1,curve:"即时",trigger:"有效下拉到 110dp（手势约 123dp） 时，单行提示切为双行提示。",targets:["invitation"],check:"先出现「松手进入二楼」，此时负一屏刚开始显现。"},
-  {name:"展开预览", from:4,to:5,ms:800,delay:1,curve:"Linear",trigger:"有效下拉超过 110dp 后继续拖，首页逐渐下移，负一屏从露出的区域渐显。停住保持，上推可收回。",targets:["peek","feed","invitation"],check:"超出阈值后的位移 = 150 × ln(1 + 0.66 × 超出距离 / 150)，单位 dp。预览下缘在 56dp 内渐隐。阻尼与渐隐距离为演示调校值。自动重播模拟下拉至 350dp。"},
+  {name:"展开预览", from:4,to:5,ms:800,delay:1,curve:"Linear",trigger:"有效下拉超过 110dp 后继续拖，首页逐渐下移，负一屏从露出的区域渐显。停住保持，上推可收回。",targets:["peek","feed","invitation","gradient"],check:"超出阈值后的位移 = 150 × ln(1 + 0.66 × 超出距离 / 150)，单位 dp。预览图标与文字在下缘 56dp 内渐隐。预览和提示共用一层青色渐变，渐变起点与提示同步下移。阻尼与渐隐距离为演示调校值。自动重播模拟下拉至 350dp。"},
   {name:"进入二楼", from:5,to:6,ms:pull.settleMs,delay:0,curve:"Ease Out",trigger:"按住可往返拖动。松手时有效下拉达到 110dp，才从当前预览进入二楼。",targets:["floor","home"],check:"展示最近常玩、最近访问的游戏、活动和帖子。松手后以 Ease Out 过渡 300ms。"},
   {name:"返回首页", from:6,to:0,ms:766.5628,delay:0,curve:"Gentle",trigger:"原型为点击返回，画面提示全屏上划；样机支持两种操作。",targets:["floor","home"],check:"回到首页初始位置，下拉可再次触发。Gentle 的物理系数未返回，演示使用近似曲线。"}
 ];
@@ -78,7 +78,7 @@ function applyPose(p, stage) {
   const floor = $("floor");
   const settle = alpha(p.floor);
   const opacity = alpha(p.peek) + (1 - alpha(p.peek)) * settle;
-  // 渐隐作用于整个预览层，包括底色与图标。松手后将渐隐带推至屏幕底部。
+  // 渐隐只作用于透明的二楼内容层。图标下方和提示文字背后透出同一张首页渐变。
   const closed = 1 - settle;
   const edge = Math.max(0, p.feed - 78);
   const stopAt = y => `calc(${settle * 100}% + ${dp(closed * y)})`;
@@ -283,6 +283,18 @@ function androidDragSnippet() {
   return `// Android View · 首页手势。view 已绑定；容器宽度对应设计稿 360dp。
 // 二楼接管触摸后，由其返回操作调用 resetHome()。
 val unit = container.width / 360f
+// gradient 是 home 内铺满父布局的背景 View，位于业务内容下方。
+val teal = Color.rgb(69,146,150)
+container.setBackgroundColor(Color.WHITE)
+home.setBackgroundColor(teal)
+floor.setBackgroundColor(Color.TRANSPARENT)
+gradient.background = PaintDrawable().apply {
+    shape = RectShape()
+    shaderFactory = object : ShapeDrawable.ShaderFactory() {
+        override fun resize(width: Int, height: Int): Shader = LinearGradient(
+            0f, 0f, 0f, 282f*unit, teal, Color.rgb(242,243,245), Shader.TileMode.CLAMP)
+    }
+}
 var distance = 0f
 var startY = 0f
 var startDistance = 0f
@@ -307,7 +319,7 @@ fun draw(raw: Float, settle: Float = 0f) {
     feed.y = (129f + 72f*header + 25f*navFade + travel)*unit
     guide.y = (66f + 75f*header + 25f*navFade)*unit
     invitation.y = (148f + travel)*unit
-    gradient.y = 116f*unit
+    gradient.y = (116f + travel)*unit
     guide.visibility = if (d < ${pull.enter}f) View.VISIBLE else View.INVISIBLE
     invitation.visibility = if (d >= ${pull.enter}f) View.VISIBLE else View.INVISIBLE
     guideLabel.text = if (d < 72f) "游戏爱好者都在快爆" else "继续下拉进入二楼"
@@ -373,7 +385,7 @@ container.setOnTouchListener { _, e ->
     true
 }
 
-// floor 使用此容器。覆盖 draw，以便背景与子 View 共用同一渐隐带。
+// floor 使用此容器。保持容器透明，渐隐带仅作用于二楼内容。
 class PreviewFloor(context: Context, attrs: AttributeSet?) : FrameLayout(context, attrs) {
     private val mask = Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN) }
     private var lastTop = -1f
