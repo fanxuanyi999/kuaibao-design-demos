@@ -763,6 +763,15 @@ body[data-st="empty"] :is(#col-b,#col-spec) .f-only{display:none!important}
 :is(#col-b,#col-spec) .empty h4{margin:14px 0 6px;font-size:28px;font-weight:900}
 :is(#col-b,#col-spec) .empty p{margin:0;font-size:21px;color:var(--ink3);font-weight:600}
 
+#col-b .empty-event-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+#col-b .empty-event-link{display:flex;align-items:center;justify-content:center;gap:8px;min-height:68px;padding:0 10px;border-radius:var(--r-chip);font-size:22px;font-weight:700;color:var(--ink2);white-space:nowrap}
+#col-b .empty-event-link.w{background:var(--blue-soft)}
+#col-b .empty-event-link.q{background:var(--amber-soft)}
+#col-b .empty-event-link.w .ic{color:var(--blue)}
+#col-b .empty-event-link.q .ic{color:var(--amber)}
+#col-b .empty-event-link .ic{flex:none;font-size:22px}
+#col-b .event-intro-action{margin-top:16px}
+
 /* ---------- 浮层：底部弹层 / 全屏页 / 轻提示 / 气泡 ---------- */
 :is(#col-b,#col-spec) .ly{position:absolute;inset:0;z-index:80;pointer-events:none}
 :is(#col-b,#col-spec) .scrim{position:absolute;inset:0;background:rgba(23,25,28,.42);opacity:0;transition:opacity .24s}
@@ -1422,7 +1431,15 @@ body[data-view="b"] .tb-b{display:flex}
               <div class="rc-ft">参赛<b>4</b>届<svg class="ic"><use href="#i-chevron-right"/></svg></div>
             </button>
           </div>
-          <div class="empty e-only"><img class="eImg" alt=""><h4>还没有战绩</h4><p>打完第一场，这里会记下你的最好名次</p></div>
+          <div class="empty e-only">
+            <img class="eImg" alt="">
+            <h4>还没有战绩</h4>
+            <p>打完第一场，这里会记下你的最好名次</p>
+            <div class="empty-event-links" role="group" aria-label="了解赛事">
+              <button type="button" class="empty-event-link w tap" data-act="eventintro" data-k="w">参加水友赛<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+              <button type="button" class="empty-event-link q tap" data-act="eventintro" data-k="q">挑战最强爆友<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+            </div>
+          </div>
           <span class="mk" data-n="B3" data-tip="赛事语义色只出现在三处：赛事标签、名次数字、时间轴色块。蓝 = 水友赛，橙 = 最强爆友。荧光黄绿是全页唯一强调色，不参与赛事区分。">B3</span>
           <span class="mk" data-n="B4" data-tip="卡片点击 → 底部弹层：该赛事的参赛次数、最佳名次、最近一场，并可一键筛选履历。91% 点 ⓘ 弹出统计口径说明（口径待确认）。">B4</span>
         </section>
@@ -1792,6 +1809,8 @@ var KB_IMG={"emblem": "data:image/webp;base64,UklGRlZGAABXRUJQVlA4WAoAAAAQAAAAJA
       '<button class="btn1 tap" style="margin-top:32px" data-act="filterhist" data-k="'+k+'">只看'+(w?'水友赛':'最强爆友')+'履历</button>');
   }
   var SHEETS={
+    waterIntro:'<div class="sh-h">什么是水友赛</div><p class="sh-p">水友赛是好游快爆面向爆友举办的游戏赛事。你可以按感兴趣的游戏选择场次，赛后在档案馆查看个人战绩。</p><p class="sh-p">各场次的赛制、报名时间和参与条件以赛事公告为准。</p><button type="button" class="btn1 tap event-intro-action" data-act="upcomingwater">查看当前水友赛</button>',
+    friendIntro:'<div class="sh-h">什么是最强爆友</div><p class="sh-p">最强爆友是好游快爆按期举办的赛事。参赛后，你可以在档案馆查看当期成绩和历史最佳名次。</p><p class="sh-p">想参加下一期，请留意当期赛事公告里的参与方式和赛制。</p>',
     rules:'<div class="sh-h">赛事说明</div><p class="sh-p">赛事档案馆记录你在<b>水友赛</b>与<b>最强爆友</b>中的全部成绩。两类赛事的积分互通，荣誉在比赛结算后自动发放。</p><p class="sh-p">称号代表身份，成就记录里程碑；两者均只在本页展示。</p><div class="sh-q">规则原文待运营提供，此处为占位文案</div>',
     pts:'<div class="sh-h">积分说明</div><p class="sh-p"><b>可用积分 4223</b>：当前可用于兑换的余额。</p><p class="sh-p"><b>本周期 420 分</b>：用于里程碑领奖的周期进度，到达 100 / 300 / 600 分档可领取对应奖励。</p><div class="sh-q">待确认：两个数字的口径、周期长度、是否重置、奖励是否需手动领取</div>',
     share:'<div class="sh-h">分享我的赛事档案</div><div class="share"><button class="tap" data-act="shared" data-t="快爆好友"><i>'+ico('users')+'</i>快爆好友</button><button class="tap" data-act="shared" data-t="微信"><i>'+ico('share-3')+'</i>微信</button><button class="tap" data-act="shared" data-t="QQ"><i>'+ico('share-3')+'</i>QQ</button><button class="tap" data-act="shared" data-t="海报"><i>'+ico('trophy')+'</i>生成海报</button></div><div class="sh-q">分享能力与他人访问视角为未来规划，当前未确认</div>',
@@ -1802,12 +1821,14 @@ var KB_IMG={"emblem": "data:image/webp;base64,UklGRlZGAABXRUJQVlA4WAoAAAAQAAAAJA
   root.addEventListener('click',function(e){
     var t=e.target.closest('[data-act]'); if(!t||!root.contains(t)) return;
     var a=t.dataset.act;
-    var sheetActs={honor:1,record:1,rules:1,ptsinfo:1,share:1,exchange:1};
+    var sheetActs={honor:1,record:1,rules:1,ptsinfo:1,share:1,exchange:1,eventintro:1};
     if(sheetActs[a]&&vpGuard()){toast('已切换到手机视口');}
     pop.classList.remove('on');
     switch(a){
       case 'back':toast('返回个人主页');break;
       case 'rules':openSheet(SHEETS.rules);break;
+      case 'eventintro':openSheet(t.dataset.k==='w'?SHEETS.waterIntro:SHEETS.friendIntro);break;
+      case 'upcomingwater':closeSheet();jump('secNext');$('#signupBtn').focus({preventScroll:true});break;
       case 'share':openSheet(SHEETS.share);break;
       case 'shared':closeSheet();toast(t.dataset.t==='海报'?'海报已保存到相册':'已分享到'+t.dataset.t);break;
       case 'exchange':openSheet(SHEETS.exchange);break;
