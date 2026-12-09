@@ -576,7 +576,7 @@ body[data-vp="phone"]:not([data-view="compare"]) #col-b .kb-scroll{height:1624px
 :is(#col-b,#col-spec) .sticker img{width:40px;height:40px;object-fit:contain}
 :is(#col-b,#col-spec) .hrep-cap{font-size:21px;color:var(--ink3);font-weight:600;line-height:1.35}
 :is(#col-b,#col-spec) .hrep-cap b{display:block;color:var(--ink2);font-weight:700}
-:is(#col-b,#col-spec) .hstats{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:30px;padding-top:26px;border-top:2px dashed var(--line)}
+:is(#col-b,#col-spec) .hstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px;padding-top:26px;border-top:2px dashed var(--line)}
 :is(#col-b,#col-spec) .hst{text-align:left;padding-left:8px}
 :is(#col-b,#col-spec) .hst + .hst{border-left:1px solid var(--line);padding-left:26px}
 :is(#col-b,#col-spec) .hst .num{font-size:66px;display:block;color:var(--ink)}
@@ -1401,11 +1401,11 @@ body[data-view="b"] .tb-b{display:flex}
             <div class="hrep e-only" style="display:none"></div>
             <div class="hstats">
               <button class="hst tap" data-act="jump" data-to="secHist"><span class="num sk" data-count="23" data-empty="0">23</span><span>累计参赛<svg class="ic"><use href="#i-chevron-right"/></svg></span></button>
-              <button class="hst tap" data-act="jump" data-to="secRec"><span class="num sk" data-empty="-">8<small>强</small></span><span>最佳战绩<svg class="ic"><use href="#i-chevron-right"/></svg></span></button>
-              <button class="hst tap" data-act="jump" data-to="secHonor"><span class="num sk" data-empty="0/9">5<small>/9</small></span><span>已获荣誉<svg class="ic"><use href="#i-chevron-right"/></svg></span></button>
+              <button class="hst tap" data-act="jump" data-to="secHonor"><span class="num sk" data-empty="0">5<small>/9</small></span><span>已获荣誉<svg class="ic"><use href="#i-chevron-right"/></svg></span></button>
+              <button class="hst tap" type="button" data-act="jump" data-to="secPts"><span class="num sk" id="cardPoints"></span><span>赛事积分<svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></span></button>
             </div>
             <span class="mk" style="left:-14px;top:-14px" data-n="B1" data-tip="名片规范：白卡 r32 + 3D 档案徽章破框（参考买手等级）。头像 104 + 荧光描边；昵称 38/900；代表称号用墨黑斜切贴纸（参考运动周报），只取已获得称号。">B1</span>
-            <span class="mk" style="left:auto;top:auto;right:-14px;bottom:-14px" data-n="B2" data-tip="三个数字可点击，分别锚点滚动到 履历 / 战绩 / 荣誉。数字统一 Barlow Condensed 800 斜体，进场时计数动画（减弱动效下直接显示）。">B2</span>
+            <span class="mk" style="left:auto;top:auto;right:-14px;bottom:-14px" data-n="B2" data-tip="三项数据可点击，分别跳到履历、荣誉和积分。赛事积分显示可用积分，累计参赛数字入场时使用计数动画。">B2</span>
           </div>
         </section>
 
@@ -1470,7 +1470,7 @@ body[data-view="b"] .tb-b{display:flex}
             <div class="pts-top">
               <div>
                 <div class="pts-lb">可用积分<button data-act="ptsinfo" aria-label="积分说明"><svg class="ic"><use href="#i-info-circle"/></svg></button></div>
-                <div class="pts-v num sk" data-empty="0">4223<small>分</small></div>
+                <div class="pts-v num sk"><span id="availablePoints">4223</span><small>分</small></div>
               </div>
               <button class="btn2 tap" data-act="exchange" style="margin-left:auto"><svg class="ic"><use href="#i-gift"/></svg>积分兑换</button>
             </div>
@@ -1909,11 +1909,14 @@ var KB_IMG={"emblem": "data:image/webp;base64,UklGRlZGAABXRUJQVlA4WAoAAAAQAAAAJA
     $$('.hrep.e-only,.nx-near.e-only').forEach(function(x){x.style.display=e?'flex':'none'});
     $('.hrep.e-only').innerHTML=e?EMPTY_HTML.hrep+'<div class="hrep-cap"><b>还没有赛事记录</b>完成首场比赛即可获得第一个称号</div>':'';
     $('.nx-near.e-only').innerHTML=e?'<img src="'+I.target+'" alt="" style="filter:none"><div><p>打完这一场，解锁称号「<b>赛场入局者</b>」</p></div>':'';
-    $$('.hst .num').forEach(function(n,i){
-      if(!n.dataset.full) n.dataset.full=n.innerHTML;
-      n.innerHTML=e?['0','-','0<small>/9</small>'][i]:n.dataset.full;
+    $$('.hst .num[data-empty]').forEach(function(n){
+      var value=n.firstChild;
+      if(!n.dataset.full)n.dataset.full=value.nodeValue;
+      value.nodeValue=e?n.dataset.empty:n.dataset.full;
     });
-    var pv=$('.pts-v');if(!pv.dataset.full)pv.dataset.full=pv.innerHTML;pv.innerHTML=e?'0<small>分</small>':pv.dataset.full;
+    var pv=$('#availablePoints');if(!pv.dataset.full)pv.dataset.full=pv.textContent;
+    pv.textContent=e?'0':pv.dataset.full;
+    $('#cardPoints').textContent=pv.textContent;
     $('#honorCnt').textContent=e?'0':'5';
     $('#ptsCap').innerHTML=e?'参赛即可获得积分，<b>100</b> 分可领第一档奖励':'本周期已得 <b>420</b> 分，再得 <b>180</b> 分到下一档';
     $('#lockTop').innerHTML=(e?LOCK.concat([{id:'t4x',ty:'title',nm:'赛场入局者',ds:'完成首次参赛',cur:0,max:1,img:'target'}]).slice(-2).reverse():L.slice(0,2)).map(lkRow).join('');
