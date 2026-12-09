@@ -47,13 +47,39 @@ body{
 
 /* ---------- 工具条 ---------- */
 .toolbar{
-  position:sticky;top:0;z-index:300;display:flex;align-items:center;gap:20px;
-  padding:12px 22px;background:rgba(252,252,250,.9);backdrop-filter:blur(16px);
-  border-bottom:1px solid #DFE2DC;flex-wrap:wrap;
+  position:sticky;top:0;left:0;z-index:300;display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:8px 12px;background:rgba(252,252,250,.9);backdrop-filter:blur(16px);
+  border-bottom:1px solid #DFE2DC;
 }
-.tb-brand{display:flex;flex-direction:column;gap:2px;margin-right:6px}
-.tb-brand b{font-size:14.5px;font-weight:700;letter-spacing:.01em}
-.tb-brand span{font-size:11px;color:#8B918B;letter-spacing:.05em}
+body:not([data-view="b"]) .toolbar{justify-content:flex-end}
+.toolbar > .tb-b .seg button{padding-inline:9px}
+.review-menu{position:relative}
+.review-menu summary{
+  display:grid;place-items:center;width:36px;height:36px;list-style:none;
+  border:1px solid #DDE0DA;border-radius:10px;background:#fff;color:#4E554E;cursor:pointer;
+}
+.review-menu summary::-webkit-details-marker{display:none}
+.review-menu summary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.review-menu[open] summary{background:#EDEEE9}
+.review-popover{
+  position:absolute;inset:calc(100% + 8px) 0 auto auto;display:grid;gap:10px;
+  width:224px;padding:10px;background:#fff;border:1px solid #DFE2DC;border-radius:12px;
+  box-shadow:0 8px 24px rgba(25,32,25,.13);
+}
+.review-menu:not([open]) .review-popover{display:none}
+.seg.review-views{display:grid;gap:2px}
+.review-views button{text-align:left}
+.review-options{display:flex;align-items:center;justify-content:space-between;gap:6px}
+@media(max-width:380px){
+  .toolbar{gap:5px;padding-inline:6px}
+  .toolbar > .tb-b{gap:6px;min-width:0}
+  .toolbar > .tb-b .seg{min-width:0;display:grid;gap:1px}
+  .toolbar #vpSeg{flex:2;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toolbar #stSeg{flex:3;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .toolbar > .tb-b .seg button{min-width:0;padding-inline:2px;font-size:12px}
+  .review-menu{flex:none}
+  .review-menu summary{width:34px}
+}
 .seg{display:flex;background:#EDEEE9;border-radius:11px;padding:3px;gap:2px}
 .seg button{
   border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;color:#6B716B;
@@ -61,8 +87,7 @@ body{
   font-family:inherit;
 }
 .seg button:hover{color:#1D2128}
-.seg button[aria-selected="true"]{background:#fff;color:#1D2128;box-shadow:0 1px 3px rgba(0,0,0,.10)}
-.tb-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+.seg button:is([aria-selected="true"],[aria-pressed="true"]){background:#fff;color:#1D2128;box-shadow:0 1px 3px rgba(0,0,0,.10)}
 .toggle{
   display:flex;align-items:center;gap:7px;border:1px solid #DDE0DA;background:#fff;
   border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:600;color:#4E554E;
@@ -78,9 +103,9 @@ body{
 /* ---------- 舞台 ---------- */
 .stage{
   display:flex;align-items:flex-start;gap:36px;padding:36px 36px 140px;
-  width:max-content;margin:0 auto;
+  width:max-content;max-width:100%;margin:0 auto;overflow-x:auto;
 }
-.col{display:flex;flex-direction:column;gap:12px}
+.col{display:flex;flex:none;flex-direction:column;gap:12px}
 .col-cap{display:flex;align-items:baseline;gap:10px;padding-left:4px}
 .col-cap b{font-size:13.5px;font-weight:700;color:#2B302B}
 .col-cap span{font-size:11.5px;color:#8B918B;letter-spacing:.02em}
@@ -93,7 +118,9 @@ body{
   transform-origin:top left;
 }
 body .frame{zoom:var(--z, .64)}
-body[data-view="compare"] .frame{zoom:calc(var(--z, .64) * .56)}
+body[data-view="compare"] .stage{gap:16px;padding-inline:16px}
+body[data-view="compare"] .col-cap span,body[data-view="compare"] .col-cap i{display:none}
+body[data-view="compare"] .frame{zoom:calc(var(--z,.64) * var(--compare-scale,.56))}
 body[data-view="orig"]  #col-a,body[data-view="orig"] #col-b{display:none}
 body[data-view="a"]     #col-orig,body[data-view="a"] #col-b{display:none}
 body[data-view="b"]     #col-orig,body[data-view="b"] #col-a{display:none}
@@ -828,29 +855,42 @@ body[data-st="empty"] :is(#col-b,#col-spec) .f-only{display:none!important}
 /* 评审工具条（仅方案 B 视图显示） */
 .tb-b{display:none;gap:10px}
 body[data-view="b"] .tb-b{display:flex}
-body[data-view="b"] .zoomgrp{display:flex}
 
 </style>
 </head>
-<body data-view="b" data-annot="on" data-vp="phone" data-st="full">
+<body data-view="b" data-annot="off" data-vp="phone" data-st="full">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 6l-6 6l6 6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6l-6 6" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6" /></symbol><symbol id="i-share-3" viewBox="0 0 24 24"><path d="M13 4v4c-6.575 1.028 -9.02 6.788 -10 12c-.037 .206 5.384 -5.962 10 -6v4l8 -7l-8 -7" /></symbol><symbol id="i-dots" viewBox="0 0 24 24"><path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></symbol><symbol id="i-info-circle" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 9h.01" /><path d="M11 12h1v4h1" /></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21l8 0" /><path d="M12 17l0 4" /><path d="M7 4l10 0" /><path d="M17 4v8a5 5 0 0 1 -10 0v-8" /><path d="M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /></symbol><symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 9a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1l0 -2" /><path d="M12 8l0 13" /><path d="M19 12v7a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0 -5a4.8 8 0 0 1 4.5 5a4.8 8 0 0 1 4.5 -5a2.5 2.5 0 0 1 0 5" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5l10 -10" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6" /><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" /><path d="M8 11v-4a4 4 0 1 1 8 0v4" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></symbol><symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.294 -2.333 5.588c0 3.704 3.134 6.706 7 6.706c3.866 0 7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235" /></symbol><symbol id="i-calendar-event" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12" /><path d="M16 3l0 4" /><path d="M8 3l0 4" /><path d="M4 11l16 0" /><path d="M8 15h2v2h-2l0 -2" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /><path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /></symbol><symbol id="i-swords" viewBox="0 0 24 24"><path d="M21 3v5l-11 9l-4 4l-3 -3l4 -4l9 -11l5 0" /><path d="M5 13l6 6" /><path d="M14.32 17.32l3.68 3.68l3 -3l-3.365 -3.365" /><path d="M10 5.5l-2 -2.5h-5v5l3 2.5" /></symbol><symbol id="i-target-arrow" viewBox="0 0 24 24"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /><path d="M12 7a5 5 0 1 0 5 5" /><path d="M13 3.055a9 9 0 1 0 7.941 7.945" /><path d="M15 6v3h3l3 -3h-3v-3l-3 3" /><path d="M15 9l-3 3" /></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M9 12l2 2l4 -4" /></symbol></svg>
 
-<div class="toolbar">
-  <div class="tb-brand"><b>赛事档案馆 · 优化方案</b><span>好游快爆 App · H5 · 750 稿</span></div>
-  <div class="seg" role="tablist">
-    <button role="tab" data-v="orig">原稿</button>
-    <button role="tab" data-v="a">方案 A · 保守优化</button>
-    <button role="tab" data-v="b" aria-selected="true">方案 B · 荣誉中心</button>
-    <button role="tab" data-v="compare">并排对比</button>
-    <button role="tab" data-v="spec">UI 规范</button>
-  </div>
-  <div class="tb-right">
-    <div class="tb-b"><div class="seg" id="vpSeg"><button data-vp="phone">手机视口</button><button data-vp="long">长图</button></div><div class="seg" id="stSeg"><button data-st="full">有数据</button><button data-st="empty">新用户</button><button data-st="loading">加载中</button></div></div>
-    <button class="toggle" id="annotBtn" aria-pressed="true"><span class="dot"></span>改动标注</button>
-    <div class="zoomgrp">
-      <button id="zOut">−</button><span id="zVal">64%</span><button id="zIn">+</button>
+<div class="toolbar" role="region" aria-label="评审工具">
+  <div class="tb-b">
+    <div class="seg" id="vpSeg" role="group" aria-label="预览模式">
+      <button type="button" data-vp="phone" aria-pressed="true">手机视口</button>
+      <button type="button" data-vp="long" aria-pressed="false">长图</button>
+    </div>
+    <div class="seg" id="stSeg" role="group" aria-label="数据状态">
+      <button type="button" data-st="full" aria-pressed="true">有数据</button>
+      <button type="button" data-st="empty" aria-pressed="false">新用户</button>
+      <button type="button" data-st="loading" aria-pressed="false">加载中</button>
     </div>
   </div>
+  <details class="review-menu" id="reviewMenu">
+    <summary aria-label="更多评审选项" title="更多评审选项"><svg aria-hidden="true"><use href="#i-dots"/></svg></summary>
+    <div class="review-popover">
+      <div class="seg review-views" id="reviewViews" role="group" aria-label="方案切换">
+        <button type="button" data-v="orig" aria-pressed="false">原稿</button>
+        <button type="button" data-v="a" aria-pressed="false">方案 A · 保守优化</button>
+        <button type="button" data-v="b" aria-pressed="true">方案 B · 荣誉中心</button>
+        <button type="button" data-v="compare" aria-pressed="false">并排对比</button>
+        <button type="button" data-v="spec" aria-pressed="false">UI 规范</button>
+      </div>
+      <div class="review-options">
+        <button type="button" class="toggle" id="annotBtn" aria-pressed="false"><span class="dot"></span>改动标注</button>
+        <div class="zoomgrp" role="group" aria-label="缩放">
+          <button type="button" id="zOut" aria-label="缩小">−</button><span id="zVal">64%</span><button type="button" id="zIn" aria-label="放大">+</button>
+        </div>
+      </div>
+    </div>
+  </details>
 </div>
 
 <main class="stage">
@@ -1562,18 +1602,38 @@ body[data-view="b"] .zoomgrp{display:flex}
 <script>
 (function(){
   var body=document.body, tip=document.getElementById('tip'), z=0.64;
+  var reviewMenu=document.getElementById('reviewMenu');
+  var reviewToggle=reviewMenu.querySelector('summary');
+  var viewButtons=document.querySelectorAll('#reviewViews [data-v]');
   function setView(v){
     body.dataset.view=v;
-    document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-selected', b.dataset.v===v)});
+    viewButtons.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.v===v)});
+    reviewMenu.open=false;
+    reviewToggle.focus({preventScroll:true});
     window.scrollTo({top:0,behavior:'instant'});
   }
-  document.querySelectorAll('.seg button').forEach(function(b){
+  viewButtons.forEach(function(b){
     b.addEventListener('click',function(){setView(b.dataset.v)});
+  });
+  document.addEventListener('click',function(e){
+    if(reviewMenu.open&&!reviewMenu.contains(e.target))reviewMenu.open=false;
+  });
+  reviewMenu.addEventListener('keydown',function(e){
+    if(e.key!=='Escape'||!reviewMenu.open)return;
+    e.stopPropagation();
+    reviewMenu.open=false;
+    reviewToggle.focus({preventScroll:true});
   });
   function applyZ(){document.documentElement.style.setProperty('--z',z);document.getElementById('zVal').textContent=Math.round(z*100)+'%';}
   document.getElementById('zIn').onclick=function(){z=Math.min(1.2,z+0.06);applyZ()};
   document.getElementById('zOut').onclick=function(){z=Math.max(0.24,z-0.06);applyZ()};
+  function fitCompare(){
+    var available=document.documentElement.clientWidth-72;
+    document.documentElement.style.setProperty('--compare-scale',Math.min(.56,Math.max(.12,available/(750*3*.64))));
+  }
   applyZ();
+  fitCompare();
+  window.addEventListener('resize',fitCompare);
 
   var ab=document.getElementById('annotBtn');
   ab.onclick=function(){var on=body.dataset.annot!=='off';body.dataset.annot=on?'off':'on';ab.setAttribute('aria-pressed',String(!on));};
@@ -1816,14 +1876,14 @@ var KB_IMG={"emblem": "data:image/webp;base64,UklGRlZGAABXRUJQVlA4WAoAAAAQAAAAJA
 
   /* ---------- 视口 / 状态切换（评审工具） ---------- */
   function syncVp(){
-    $$('#vpSeg button',document).forEach(function(b){b.setAttribute('aria-selected',b.dataset.vp===document.body.dataset.vp)});
+    $$('#vpSeg button',document).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.vp===document.body.dataset.vp)});
     // 手机视口下，以滚动容器作为观察根
       }
   $$('#vpSeg button',document).forEach(function(b){b.addEventListener('click',function(){document.body.dataset.vp=b.dataset.vp;syncVp()})});
   var EMPTY_HTML={hrep:'<span class="sticker" style="background:#fff;color:var(--ink3);box-shadow:inset 0 0 0 2px var(--line)"><span>暂无称号</span></span>'};
   function setState(s){
     document.body.dataset.st=s;
-    $$('#stSeg button',document).forEach(function(b){b.setAttribute('aria-selected',b.dataset.st===s)});
+    $$('#stSeg button',document).forEach(function(b){b.setAttribute('aria-pressed',b.dataset.st===s)});
     var e=s==='empty';
     $$('.hrep.e-only,.nx-near.e-only').forEach(function(x){x.style.display=e?'flex':'none'});
     $('.hrep.e-only').innerHTML=e?EMPTY_HTML.hrep+'<div class="hrep-cap"><b>还没有赛事记录</b>完成首场比赛即可获得第一个称号</div>':'';
@@ -1841,7 +1901,7 @@ var KB_IMG={"emblem": "data:image/webp;base64,UklGRlZGAABXRUJQVlA4WAoAAAAQAAAAJA
     renderMs();$('#msFill').dataset.p=e?0:$('#msFill').dataset.p;animBars($('#ms'),true);
   }
   $$('#stSeg button',document).forEach(function(b){b.addEventListener('click',function(){
-    if(b.dataset.st==='loading'){setState('full');document.body.dataset.st='loading';$$('#stSeg button',document).forEach(function(x){x.setAttribute('aria-selected',x===b)});setTimeout(function(){if(document.body.dataset.st==='loading')setState('full')},RM?600:1800);}
+    if(b.dataset.st==='loading'){setState('full');document.body.dataset.st='loading';$$('#stSeg button',document).forEach(function(x){x.setAttribute('aria-pressed',x===b)});setTimeout(function(){if(document.body.dataset.st==='loading')setState('full')},RM?600:1800);}
     else setState(b.dataset.st);
   })});
   setState('full');
