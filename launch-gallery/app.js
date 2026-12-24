@@ -1,20 +1,14 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const data = window.GALLERY_DATA;
-let group = 'regular', category = 'all', query = '', visible = [], current = 0, toastTimer;
+let group = 'regular', category = 'all', visible = [], current = 0, toastTimer;
 const dialog = $('viewer');
-let imageFit = 'contain';
-function applyImageFit() {
-  dialog.classList.toggle('fit-cover', imageFit === 'cover');
-  $('fit-mode').textContent = imageFit === 'cover' ? '完整显示' : '铺满屏幕';
-  $('fit-mode').setAttribute('aria-label', imageFit === 'cover' ? '切换为完整显示，不裁切' : '切换为铺满屏幕，可能裁切边缘');
-  $('fit-mode').title = imageFit === 'cover' ? '当前铺满屏幕，可能裁切边缘；点击查看完整图片' : '当前完整显示；点击铺满屏幕';
+const controlsToggle = $('toggle-controls');
+function setControlsVisible(visible) {
+  dialog.classList.toggle('controls-hidden', !visible);
+  controlsToggle.setAttribute('aria-expanded', String(visible));
+  controlsToggle.setAttribute('aria-label', visible ? '隐藏预览控件' : '显示预览控件');
 }
-applyImageFit();
-$('fit-mode').addEventListener('click', () => {
-  imageFit = imageFit === 'cover' ? 'contain' : 'cover'; applyImageFit();
-  try { localStorage.setItem('gallery-image-fit', imageFit); } catch (_) {}
-});
 $('install').addEventListener('click', () => $('install-help').showModal());
 $('install-close').addEventListener('click', () => $('install-help').close());
 const standaloneMode = !!navigator.standalone || !!(window.matchMedia && window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches);
@@ -36,7 +30,7 @@ function renderCategories() {
   }
 }
 function renderGallery() {
-  visible = itemsForGroup().filter(item => (category === 'all' || item.category === category) && (item.name + ' ' + item.category).toLowerCase().includes(query.toLowerCase()));
+  visible = itemsForGroup().filter(item => category === 'all' || item.category === category);
   $('section-title').textContent = category === 'all' ? (group === 'regular' ? '常规版本' : '所有主题') : category;
   $('result-count').textContent = `${visible.length} 张`;
   $('empty').hidden = visible.length !== 0; $('gallery').replaceChildren();
@@ -55,7 +49,7 @@ function setGroup(next) {
   renderCategories(); renderGallery();
 }
 function updateHash(image) {
-  const p = new URLSearchParams({group, category}); if (query) p.set('q', query); if (image) p.set('image', image.id);
+  const p = new URLSearchParams({group, category}); if (image) p.set('image', image.id);
   history.replaceState(null, '', '#' + p.toString());
 }
 function showImage() {
@@ -64,7 +58,6 @@ function showImage() {
   $('full-image').src = item.preview; $('full-image').alt = item.category;
   $('viewer-category').textContent = item.group === 'regular' ? '常规版本' : '主题版本';
   $('viewer-title').textContent = item.category; $('position').textContent = `${current + 1} / ${visible.length}`;
-  $('download').href = item.original; $('download').download = item.filename;
   $('prev').disabled = current === 0; $('next').disabled = current === visible.length - 1;
   updateHash(item);
   const connection = navigator.connection;
@@ -72,7 +65,7 @@ function showImage() {
     const index = current + 1; if (visible[index]) { const img = new Image(); img.fetchPriority = 'low'; img.src = visible[index].preview; }
   }
 }
-function openImage(index) { current = index; showImage(); if (!dialog.open) { dialog.classList.add('controls-hidden'); dialog.showModal(); } document.body.classList.add('viewing'); }
+function openImage(index) { current = index; showImage(); if (!dialog.open) { setControlsVisible(false); dialog.showModal(); } document.body.classList.add('viewing'); }
 function navigate(delta) { const next = current + delta; if (next >= 0 && next < visible.length) { current = next; showImage(); } }
 function closeImage() { dialog.close(); }
 let usedNativeFullscreen = false;
@@ -101,26 +94,23 @@ $('stage').addEventListener('touchend', e => {
   touchStart = null;
 }, {passive:true});
 $('stage').addEventListener('touchcancel', () => { touchStart = null; }, {passive:true});
-$('stage').addEventListener('click', e => {
-  if (Date.now() - lastGestureAt < 500) return;
-  if (e.target === $('full-image') || e.target === $('stage')) dialog.classList.toggle('controls-hidden');
+controlsToggle.addEventListener('click', e => {
+  if (e.detail && Date.now() - lastGestureAt < 500) return;
+  setControlsVisible(dialog.classList.contains('controls-hidden'));
 });
-async function share(withImage) {
+async function shareGallery() {
   if (location.protocol === 'file:') { toast('上线后即可分享网址，详见使用说明'); return; }
-  const url = new URL(location.href); if (!withImage) url.hash = new URLSearchParams({group, category, ...(query ? {q:query} : {})}).toString();
-  const title = withImage ? visible[current].category + ' · 启动图' : '启动图 · 设计图库';
+  const url = new URL(location.href); url.hash = new URLSearchParams({group, category}).toString();
+  const title = '启动图 · 设计图库';
   try { if (navigator.share) { await navigator.share({title, url:url.href}); } else if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(url.href); toast('链接已复制，可发送给朋友'); } else { window.prompt('复制这个链接分享', url.href); } } catch (e) { if (e.name !== 'AbortError') toast('分享未完成，可复制浏览器地址分享'); }
 }
-$('share').addEventListener('click', () => share(false)); $('share-image').addEventListener('click', () => share(true));
+$('share').addEventListener('click', shareGallery);
 document.querySelectorAll('[data-group]').forEach(b => { b.addEventListener('click', () => { setGroup(b.dataset.group); updateHash(); }); b.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); const next = group === 'regular' ? 'theme' : 'regular'; setGroup(next); document.querySelector(`[data-group="${next}"]`).focus(); updateHash(); } }); });
-$('search').addEventListener('input', e => { query = e.target.value.trim(); renderGallery(); updateHash(); });
 function restoreHash() {
   const p = new URLSearchParams(location.hash.slice(1)); const requestedImage = data.images.find(i => i.id === p.get('image'));
-  query = p.get('q') || ''; $('search').value = query;
   setGroup(requestedImage ? requestedImage.group : p.get('group') === 'theme' ? 'theme' : 'regular');
   const requestedCategory = p.get('category'); category = requestedCategory === 'all' || itemsForGroup().some(i => i.category === requestedCategory) ? requestedCategory : 'all';
   if (requestedImage && category !== 'all' && category !== requestedImage.category) category = requestedImage.category;
-  if (requestedImage && !(requestedImage.name + ' ' + requestedImage.category).toLowerCase().includes(query.toLowerCase())) { query = ''; $('search').value = ''; }
   renderCategories(); renderGallery(); const index = visible.findIndex(i => i.id === p.get('image')); if (index >= 0) openImage(index); else if (dialog.open) dialog.close();
 }
 if (data) {
