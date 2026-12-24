@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080908">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="启动图库">
+  <meta name="description" content="启动图设计图库，浏览常规版本与不同主题，点开图片全屏预览。">
+  <title>启动图 · 设计图库</title>
+  <link rel="manifest" href="manifest.webmanifest?v=opaque-status-1">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=opaque-status-1">
+  <script src="data.js" defer></script>
+  <script src="app.js?v=opaque-status-1" defer></script>
+</head>
+<body>
+  <main>
+    <section class="browse" aria-label="浏览图库">
+      <div class="filter-panel"><div class="primary-tabs" role="tablist" aria-label="版本分类"><button role="tab" id="regular-tab" data-group="regular" aria-selected="true">常规版本 <span id="regular-count"></span></button><button role="tab" id="theme-tab" data-group="theme" aria-selected="false">主题版本 <span id="theme-count"></span></button></div><div class="category-row"><div id="categories" class="categories" aria-label="子分类"></div><label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索图片或主题" aria-label="搜索图片或主题"></label></div></div>
+      <div class="gallery-heading"><div><h2 id="section-title"></h2><span id="result-count"></span></div><p>点开大图 · 左右滑动浏览</p></div>
+      <div id="gallery" class="gallery"></div><div id="empty" class="empty" hidden>没有找到图片，试试其他关键词。</div>
+    </section>
+    <footer><span id="updated"></span><div class="header-actions"><button id="install" class="quiet-button" type="button">主屏幕打开</button><button id="share" class="quiet-button" type="button">分享图库 ↗</button></div></footer>
+  </main>
+  <dialog id="viewer" class="controls-hidden" aria-label="全屏图片预览"><div class="viewer-shell"><div class="viewer-top"><div><p id="viewer-category"></p><h2 id="viewer-title"></h2></div><button id="fit-mode" class="fit-button" type="button" aria-label="切换为铺满屏幕，可能裁切边缘">铺满屏幕</button><button id="close" class="icon-button" aria-label="关闭预览">✕</button></div><div class="image-stage" id="stage"><button id="prev" class="arrow prev" aria-label="上一张">‹</button><img id="full-image" alt="" draggable="false"><button id="next" class="arrow next" aria-label="下一张">›</button></div><div class="viewer-bottom"><span id="position" aria-live="polite"></span><div><button id="share-image" class="viewer-link">分享此图</button><a id="download" class="viewer-link" download>下载原图 ↗</a></div></div></div></dialog>
+  <dialog id="install-help" aria-labelledby="install-title"><h2 id="install-title">从主屏幕打开图库</h2><p>iPhone：用 Safari 打开网站，点击分享按钮 → 添加到主屏幕。添加后，从手机主屏幕的图库图标进入。</p><p>Android：用 Chrome 打开网站，在浏览器菜单选择“安装应用”或“添加到主屏幕”，再从新图标进入。</p><p class="install-note">主屏幕模式可以去掉浏览器地址栏。iPhone 的系统时间、电量与底部手势区域仍由系统控制，网页无法保证隐藏。</p><button id="install-close" class="quiet-button" type="button">知道了</button></dialog>
+  <div id="toast" class="toast" role="status"></div>
+</body>
+</html>
