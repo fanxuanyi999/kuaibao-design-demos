@@ -9,15 +9,37 @@
   <meta name="apple-mobile-web-app-title" content="启动图库">
   <meta name="description" content="启动图设计图库，浏览常规版本与不同主题，点开图片全屏预览。">
   <title>启动图 · 设计图库</title>
-  <link rel="manifest" href="manifest.webmanifest?v=opaque-status-1">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css?v=gallery-controls-2">
+  <link rel="manifest" href="manifest.webmanifest?v=starry">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=starry">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=starry">
+  <link rel="stylesheet" href="style.css?v=lime-wide-1">
+  <link rel="stylesheet" href="context.css?v=lime-wide-1">
   <script src="data.js" defer></script>
-  <script src="app.js?v=gallery-controls-2" defer></script>
+  <script src="concepts.js" defer></script>
+  <script src="app.js?v=lime-stack-1" defer></script>
 </head>
 <body>
   <main>
     <section class="browse" aria-label="浏览图库">
+      <header class="masthead">
+        <div class="masthead-art">
+        <div class="wordmark">好游快爆<span>DESIGN</span></div>
+        <h1 class="signature">
+          <span lang="en">SPLASH<br>ARCHIVE</span>
+          启动图设计集
+        </h1>
+        <div class="exhibition" aria-hidden="true"></div>
+        </div>
+      </header>
+      <nav class="reading" aria-label="设计背景">
+        <button id="idea" aria-expanded="false" aria-controls="brief">设计思路</button>
+        <a id="research-link" href="research.html" target="_blank" rel="noopener" aria-label="竞品调研（在新标签页打开）">竞品调研 <span aria-hidden="true">↗</span></a>
+      </nav>
+      <section id="brief" hidden>
+        <h2>让爆妹成为启动页的主角</h2>
+        <p>这次改版希望保留爆妹原有的辨识度，也让更多 00 后女性玩家觉得她有个性、有活力，愿意和她做朋友。</p>
+        <p>常规版用留白托住品牌口号和爆妹的全身动作。主题版只截取一小段场景，让她踩着滑板冲出画面，或坐在海岛边休息。用动作和道具讲故事，减少抢眼的背景装饰，服装和姿态也跟着场景走。</p>
+      </section>
       <div class="filter-panel">
         <div class="primary-tabs" role="tablist" aria-label="版本分类">
           <button role="tab" id="regular-tab" data-group="regular" aria-selected="true">常规版本 <span id="regular-count"></span></button>
@@ -25,10 +47,31 @@
         </div>
         <div id="categories" class="categories" aria-label="子分类"></div>
       </div>
-      <div class="gallery-heading"><div><h2 id="section-title"></h2><span id="result-count"></span></div><p>点开大图 · 左右滑动浏览</p></div>
+      <details id="trends" hidden>
+        <summary>设计趋势 · 女性用户审美偏好</summary>
+        <div class="trend-copy">
+          <h2>女性用户审美趋势</h2>
+          <p>女性用户对角色的接受度，通常不只取决于“好不好看”。相比单纯的性感、漂亮，更容易打动她们的是让人觉得<em>“我想成为她 / 我愿意和她做朋友 / 她看起来很有生命力”</em>的角色。</p>
+          <p>在画面上，偏好<em>“精致但不压迫”的二次元风格</em>。对画面精致度要求较高，但不一定喜欢过满、过炸、刺激过强的视觉表现。</p>
+          <h2>女性用户反感点（要尽量避免）</h2>
+          <ul>
+            <li>镜头过度强调胸、腿、臀</li>
+            <li>动作太媚、刻意卖萌，过于迎合男性视角</li>
+            <li>服装露肤不合理</li>
+            <li>背景涂鸦过脏、过乱、过多</li>
+          </ul>
+        </div>
+      </details>
+      <div class="gallery-heading">
+        <div aria-live="polite"><h2 id="section-title"></h2><span id="result-count"></span></div>
+        <p>点开大图 · 左右滑动浏览</p>
+      </div>
+      <div id="concept" hidden>
+        <p></p>
+        <details><summary>方案细节</summary><div></div></details>
+      </div>
       <div id="gallery" class="gallery"></div><div id="empty" class="empty" hidden>暂无图片。</div>
     </section>
-    <footer><span id="updated"></span><div class="header-actions"><button id="install" class="quiet-button" type="button">主屏幕打开</button><button id="share" class="quiet-button" type="button">分享图库 ↗</button></div></footer>
   </main>
   <dialog id="viewer" class="controls-hidden" aria-label="全屏图片预览">
     <div class="viewer-shell">
@@ -37,16 +80,18 @@
         <button id="close" class="icon-button" aria-label="关闭预览">✕</button>
       </div>
       <div class="image-stage" id="stage">
-        <button id="prev" class="arrow prev" aria-label="上一张">‹</button>
+        <button id="prev" class="arrow prev" aria-label="上一张">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4 7 10 13 16"/></svg>
+        </button>
         <button id="toggle-controls" type="button" aria-label="显示预览控件" aria-expanded="false" autofocus>
           <img id="full-image" alt="" draggable="false">
         </button>
-        <button id="next" class="arrow next" aria-label="下一张">›</button>
+        <button id="next" class="arrow next" aria-label="下一张">
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4 13 10 7 16"/></svg>
+        </button>
       </div>
       <div class="viewer-bottom"><span id="position" aria-live="polite"></span></div>
     </div>
   </dialog>
-  <dialog id="install-help" aria-labelledby="install-title"><h2 id="install-title">从主屏幕打开图库</h2><p>iPhone：用 Safari 打开网站，点击分享按钮 → 添加到主屏幕。添加后，从手机主屏幕的图库图标进入。</p><p>Android：用 Chrome 打开网站，在浏览器菜单选择“安装应用”或“添加到主屏幕”，再从新图标进入。</p><p class="install-note">主屏幕模式可以去掉浏览器地址栏。iPhone 的系统时间、电量与底部手势区域仍由系统控制，网页无法保证隐藏。</p><button id="install-close" class="quiet-button" type="button">知道了</button></dialog>
-  <div id="toast" class="toast" role="status"></div>
 </body>
 </html>

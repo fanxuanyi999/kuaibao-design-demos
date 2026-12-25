@@ -1,0 +1,76 @@
+.gallery-heading h2.has-theme { font-size: clamp(18px, 2vw, 26px); font-weight: 700; line-height: 1.4; text-wrap: balance }
+.gallery-heading h2.has-theme::before { margin-bottom: 8px }
+@media (max-width: 500px) {
+  .gallery-heading:has(.has-theme) { flex-wrap: wrap; gap: 6px }
+}
+#trends { margin: 8px auto 0; max-width: 740px }
+#trends summary { margin: auto; width: fit-content; padding: 12px 4px; list-style: none; cursor: pointer; color: #d5d8d0; font-size: 13px }
+#trends summary::-webkit-details-marker { display: none }
+#trends summary::after { content: '+'; margin-left: 6px; color: var(--accent) }
+#trends[open] summary::after { content: '−' }
+#trends summary:hover,#trends em { color: var(--accent); font-style: normal }
+.trend-copy { padding: 16px 0; border-block: 1px solid #ffffff21; font-size: clamp(13px,1.3vw,14px); color: #c2c6bd; line-height: 1.85 }
+.trend-copy h2 { margin: 0 0 6px; font-size: 16px; color: var(--ink) }
+.trend-copy p { margin: 0 0 6px }
+.trend-copy p+h2 { margin-top: 18px }
+.trend-copy ul { padding-left: 1.4em; margin: 0 }
+#trends:not([hidden]):not([open]) + .gallery-heading { margin-top: 6px }
+.reading {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: -2vw 0 12px;
+  font-size: 13px;
+  color: #d5d8d0;
+}
+.reading button,.reading a { padding: 10px 4px; border: 0; background: none; color: inherit }
+.reading button::after { content: '+'; margin-left: 6px; color: var(--accent) }
+.reading button[aria-expanded=true]::after { content: '−' }
+.reading span,.reading :is(a,button):hover,.study a:hover,#concept summary,.analysis b,.toc a:last-child { color: var(--accent) }
+.reading::before { content: ''; height: 12px; width: 1px; background: #fff3; order: 1 }
+.reading a { order: 2 }
+.browse .filter-panel { margin-top: 0 }
+#brief,#concept,.study section p { color: #c2c6bd; font-size: 14px; line-height: 1.85; text-wrap: pretty }
+#brief { max-width: 740px; margin: 0 auto 26px; padding: 15px 0; border-block: 1px solid #ffffff21 }
+#brief h2 { font-size: 16px; margin: 0 0 8px; color: var(--ink) }
+#brief p,#concept p,.study p { margin: 0 }
+#brief p+p,#concept details p,.study #insight p+p { margin-top: 8px }
+#concept { max-width: 52em; margin: -4px 0 20px }
+#concept summary { width: fit-content; font-size: 13px; cursor: pointer; padding-top: 5px }
+.study { max-width: 1300px }
+.study .masthead-art { max-width: 1300px; aspect-ratio: 5 }
+.study .masthead-art::before { content: 'RESEARCH'; bottom: 0; font-size: 11cqw }
+.study .masthead a { position: absolute; top: 10%; left: 6%; font-size: 14px; padding: 8px 0 }
+.study .signature { top: 37% }
+.study .signature span { font-size: 6cqw; margin-bottom: 1cqw }
+.toc { display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 10px 0 20px; font-size: 14px }
+.toc a { padding: 7px 0 }
+.study section { padding: clamp(26px,4vw,60px) 0; border-top: 1px solid #fff2 }
+.study h2 { display: flex; gap: 14px; align-items: baseline; margin: 0 0 10px; font-size: clamp(19px,2.15vw,30px) }
+.study small { font: 600 .75em var(--digits); color: var(--accent) }
+.samples { display: grid; gap: clamp(8px,1.4vw,22px); margin: 24px 0; grid-template-columns: repeat(6,1fr) }
+.set-4 { grid-template-columns: repeat(4,1fr); max-width: 920px }
+.set-3 { grid-template-columns: repeat(3,1fr); max-width: 686px }
+.samples img { width: 100%; height: auto; display: block; border-radius: 7px }
+.analysis { display: grid; grid-template-columns: 1fr 1fr; gap: 5% }
+.analysis b { display: block; margin-bottom: 3px }
+.analysis p+p b { color: var(--ink) }
+#insight p { max-width: 54em }
+#insight h3 { color: var(--accent); margin: 24px 0 8px; font-size: clamp(16px,2vw,24px) }
+#insight a { display: inline-block; padding: 12px 0; margin: 16px 22px 0 0; font-size: 14px }
+#insight a:first-of-type { color: var(--accent) }
+@media(max-width:760px) {
+  .reading { margin: -3vw 0 8px; font-size: 12px }
+  #concept,#brief,.study section p { font-size: 13px }
+  .study .masthead-art { aspect-ratio: 2.65 }
+  .study .signature { top: 40%; font-size: 4cqw }
+  .study .signature span { font-size: 9cqw }
+  .study .masthead a,.toc { font-size: 12px }
+  .toc { gap: 2px 14px; padding: 4px 0 12px }
+  .analysis { grid-template-columns: 1fr; gap: 12px }
+  .set-6 { grid-template-columns: repeat(3,1fr) }
+  .set-4 { grid-template-columns: repeat(2,1fr) }
+  .samples { margin: 16px 0 }
+}

@@ -1,7 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const data = window.GALLERY_DATA;
-let group = 'regular', category = 'all', visible = [], current = 0, toastTimer;
+let group = 'regular', category = 'all', visible = [], current = 0;
 const dialog = $('viewer');
 const controlsToggle = $('toggle-controls');
 function setControlsVisible(visible) {
@@ -9,17 +9,14 @@ function setControlsVisible(visible) {
   controlsToggle.setAttribute('aria-expanded', String(visible));
   controlsToggle.setAttribute('aria-label', visible ? '隐藏预览控件' : '显示预览控件');
 }
-$('install').addEventListener('click', () => $('install-help').showModal());
-$('install-close').addEventListener('click', () => $('install-help').close());
 const standaloneMode = !!navigator.standalone || !!(window.matchMedia && window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches);
 document.documentElement.classList.toggle('standalone-mode', standaloneMode);
-if (standaloneMode) $('install').hidden = true;
-function toast(message) { $('toast').textContent = message; $('toast').classList.add('visible'); clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').classList.remove('visible'), 2600); }
 function itemsForGroup() { return data.images.filter(item => item.group === group); }
 function renderCategories() {
   const items = itemsForGroup();
   const names = [...new Set(items.map(item => item.category))];
   $('categories').replaceChildren();
+  $('categories').dataset.series = group;
   for (const name of ['all', ...names]) {
     const button = document.createElement('button'); button.className = 'chip'; button.type = 'button';
     button.setAttribute('aria-pressed', String(category === name));
@@ -30,17 +27,33 @@ function renderCategories() {
   }
 }
 function renderGallery() {
+  renderConcept(group, category);
   visible = itemsForGroup().filter(item => category === 'all' || item.category === category);
-  $('section-title').textContent = category === 'all' ? (group === 'regular' ? '常规版本' : '所有主题') : category;
   $('result-count').textContent = `${visible.length} 张`;
   $('empty').hidden = visible.length !== 0; $('gallery').replaceChildren();
+  const seriesCounts = new Map();
   visible.forEach((item, index) => {
     const card = document.createElement('article'); card.className = 'card';
     const button = document.createElement('button'); button.className = 'image-button'; button.type = 'button'; button.setAttribute('aria-label', `预览 ${item.category} 第 ${index + 1} 张`);
-    const img = document.createElement('img'); img.src = item.thumbnail; img.alt = item.category; img.width = item.width; img.height = item.height; img.loading = index < 2 ? 'eager' : 'lazy'; img.decoding = 'async'; if(index < 2) img.fetchPriority = 'high';
-    const indicator = document.createElement('span'); indicator.className = 'open-indicator'; indicator.textContent = '↗'; indicator.setAttribute('aria-hidden', 'true'); button.append(img, indicator);
+    const img = document.createElement('img');
+    img.srcset = `${item.thumbnail} 432w, ${item.preview} 1080w`;
+    img.sizes = '(max-width: 760px) calc(45.5vw - 6px), (max-width: 1199px) 22vw, min(18vw, 270px)';
+    img.src = item.thumbnail; img.alt = item.category; img.width = item.width; img.height = item.height; img.loading = index < 2 ? 'eager' : 'lazy'; img.decoding = 'async'; if(index < 2) img.fetchPriority = 'high';
+    button.append(img);
     button.addEventListener('click', () => { openImage(index); enterFullscreen(); });
-    const info = document.createElement('div'); info.className = 'card-info'; const title = document.createElement('h3'); title.textContent = item.category; info.append(title); card.append(button, info); $('gallery').append(card);
+
+    const number = (seriesCounts.get(item.category) || 0) + 1;
+    seriesCounts.set(item.category, number);
+    const caption = document.createElement('h3');
+    caption.className = 'card-info';
+    const serial = document.createElement('span');
+    serial.textContent = String(number).padStart(2, '0');
+    const label = document.createElement('span');
+    label.textContent = item.category;
+    caption.append(label, serial);
+    caption.addEventListener('click', () => button.click());
+    card.append(button, caption);
+    $('gallery').append(card);
   });
 }
 function setGroup(next) {
@@ -98,13 +111,6 @@ controlsToggle.addEventListener('click', e => {
   if (e.detail && Date.now() - lastGestureAt < 500) return;
   setControlsVisible(dialog.classList.contains('controls-hidden'));
 });
-async function shareGallery() {
-  if (location.protocol === 'file:') { toast('上线后即可分享网址，详见使用说明'); return; }
-  const url = new URL(location.href); url.hash = new URLSearchParams({group, category}).toString();
-  const title = '启动图 · 设计图库';
-  try { if (navigator.share) { await navigator.share({title, url:url.href}); } else if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(url.href); toast('链接已复制，可发送给朋友'); } else { window.prompt('复制这个链接分享', url.href); } } catch (e) { if (e.name !== 'AbortError') toast('分享未完成，可复制浏览器地址分享'); }
-}
-$('share').addEventListener('click', shareGallery);
 document.querySelectorAll('[data-group]').forEach(b => { b.addEventListener('click', () => { setGroup(b.dataset.group); updateHash(); }); b.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); const next = group === 'regular' ? 'theme' : 'regular'; setGroup(next); document.querySelector(`[data-group="${next}"]`).focus(); updateHash(); } }); });
 function restoreHash() {
   const p = new URLSearchParams(location.hash.slice(1)); const requestedImage = data.images.find(i => i.id === p.get('image'));
@@ -113,7 +119,31 @@ function restoreHash() {
   if (requestedImage && category !== 'all' && category !== requestedImage.category) category = requestedImage.category;
   renderCategories(); renderGallery(); const index = visible.findIndex(i => i.id === p.get('image')); if (index >= 0) openImage(index); else if (dialog.open) dialog.close();
 }
+function renderExhibition() {
+  const stage = document.querySelector('.exhibition');
+  const panels = [
+    ['9008d9abfaac3573', 'orbit'],
+    ['e01da777804660bc', 'island'],
+    ['83d24db660dbce22', 'shadow'],
+    ['3ec5312d5c11449f', 'violet'],
+    ['e29303667c246057', 'lighthouse'],
+    ['168e3bb65ea17f45', 'rose'],
+    ['1966535534064d74', 'candy'],
+    ['5eae717cbccfbb5d', 'featured'],
+  ];
+  for (const [id, name] of panels) {
+    const work = data.images.find(item => item.id === id);
+    if (!work) continue;
+    const panel = document.createElement('div');
+    panel.className = 'panel ' + name;
+    panel.style.setProperty('--art', 'url("' + work.thumbnail + '")');
+    stage.append(panel);
+  }
+}
+
 if (data) {
+  renderExhibition();
   $('regular-count').textContent = data.images.filter(i => i.group === 'regular').length; $('theme-count').textContent = data.images.filter(i => i.group === 'theme').length;
-  $('updated').textContent = `更新于 ${data.updated}`; restoreHash(); window.addEventListener('hashchange', restoreHash);
+  restoreHash();
+  window.addEventListener('hashchange', restoreHash);
 } else { $('empty').hidden = false; $('empty').textContent = '图库数据未加载，请运行一键更新脚本。'; }
