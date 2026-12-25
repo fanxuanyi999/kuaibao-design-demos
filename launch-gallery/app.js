@@ -26,7 +26,21 @@ function renderCategories() {
     $('categories').append(button);
   }
 }
+// Keep the same responsive sources, but avoid fetching distant rows on high-DPI screens.
+function loadCardImage(img) {
+  img.sizes = '(max-width: 760px) calc(45.5vw - 6px), (max-width: 1199px) 22vw, min(18vw, 270px)';
+  img.srcset = img.dataset.sources;
+  img.src = img.dataset.thumb;
+}
+const cardObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  for (const {target, isIntersecting} of entries) {
+    if (!isIntersecting || !target.isConnected) continue;
+    cardObserver.unobserve(target);
+    loadCardImage(target);
+  }
+}, {rootMargin: '100px 0px'}) : null;
 function renderGallery() {
+  cardObserver?.disconnect();
   renderConcept(group, category);
   visible = itemsForGroup().filter(item => category === 'all' || item.category === category);
   $('result-count').textContent = `${visible.length} 张`;
@@ -36,9 +50,12 @@ function renderGallery() {
     const card = document.createElement('article'); card.className = 'card';
     const button = document.createElement('button'); button.className = 'image-button'; button.type = 'button'; button.setAttribute('aria-label', `预览 ${item.category} 第 ${index + 1} 张`);
     const img = document.createElement('img');
-    img.srcset = `${item.thumbnail} 432w, ${item.preview} 1080w`;
-    img.sizes = '(max-width: 760px) calc(45.5vw - 6px), (max-width: 1199px) 22vw, min(18vw, 270px)';
-    img.src = item.thumbnail; img.alt = item.category; img.width = item.width; img.height = item.height; img.loading = index < 2 ? 'eager' : 'lazy'; img.decoding = 'async'; if(index < 2) img.fetchPriority = 'high';
+    img.alt = item.category; img.width = item.width; img.height = item.height;
+    img.decoding = 'async';
+    img.dataset.sources = `${item.thumbnail} 432w, ${item.preview} 1080w`;
+    img.dataset.thumb = item.thumbnail;
+    if (cardObserver) cardObserver.observe(img);
+    else { img.loading = 'lazy'; loadCardImage(img); }
     button.append(img);
     button.addEventListener('click', () => { openImage(index); enterFullscreen(); });
 
