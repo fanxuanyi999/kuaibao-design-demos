@@ -124,9 +124,23 @@ $('stage').addEventListener('touchend', e => {
   touchStart = null;
 }, {passive:true});
 $('stage').addEventListener('touchcancel', () => { touchStart = null; }, {passive:true});
-controlsToggle.addEventListener('click', e => {
+dialog.addEventListener('click', e => {
+  const onStage = controlsToggle.contains(e.target);
+  if (!onStage && !e.target.closest('.viewer-bottom')) return;
   if (e.detail && Date.now() - lastGestureAt < 500) return;
-  setControlsVisible(dialog.classList.contains('controls-hidden'));
+  if (e.detail && (e.pointerType === 'mouse' || (!e.pointerType && matchMedia('(hover: hover) and (pointer: fine)').matches))) {
+    // The image element fills the stage. Only the centered, contained artwork is interactive.
+    const rect = controlsToggle.getBoundingClientRect();
+    const {width, height} = visible[current];
+    const scale = Math.min(rect.width / width, rect.height / height);
+    const dx = Math.abs(e.clientX - rect.left - rect.width / 2);
+    const dy = Math.abs(e.clientY - rect.top - rect.height / 2);
+    if (dx > width * scale / 2 || dy > height * scale / 2) {
+      closeImage();
+      return;
+    }
+  }
+  if (onStage) setControlsVisible(dialog.classList.contains('controls-hidden'));
 });
 document.querySelectorAll('[data-group]').forEach(b => { b.addEventListener('click', () => { setGroup(b.dataset.group); updateHash(); }); b.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); const next = group === 'regular' ? 'theme' : 'regular'; setGroup(next); document.querySelector(`[data-group="${next}"]`).focus(); updateHash(); } }); });
 function restoreHash() {
